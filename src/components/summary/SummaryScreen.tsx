@@ -3,9 +3,7 @@ import { useGame } from '../../state/GameContext'
 export function SummaryScreen() {
   const { state, dispatch } = useGame()
 
-  const ranked = [...state.players].sort(
-    (a, b) => state.scores[b.id] - state.scores[a.id],
-  )
+  const ranked = [...state.players].sort((a, b) => state.scores[b.id] - state.scores[a.id])
 
   return (
     <div className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">

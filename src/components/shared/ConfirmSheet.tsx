@@ -71,11 +71,7 @@ export function ConfirmSheet({
   return (
     <div className="fixed inset-0 z-50 flex items-end">
       {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50"
-        onClick={onCancel}
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 bg-black/50" onClick={onCancel} aria-hidden="true" />
 
       {/* Sheet */}
       <div
@@ -85,7 +81,10 @@ export function ConfirmSheet({
         aria-labelledby="confirm-sheet-title"
         className="relative w-full rounded-t-2xl bg-white p-6 shadow-xl dark:bg-zinc-900"
       >
-        <h2 id="confirm-sheet-title" className="text-lg font-semibold text-zinc-900 dark:text-white">
+        <h2
+          id="confirm-sheet-title"
+          className="text-lg font-semibold text-zinc-900 dark:text-white"
+        >
           {title}
         </h2>
         {description && (
