@@ -1,44 +1,44 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import { useGame } from '../../state/GameContext'
+import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useGame } from '../../state/GameContext';
 
 export function SetupScreen() {
-  const { state, dispatch } = useGame()
-  const [nameInput, setNameInput] = useState('')
-  const [addError, setAddError] = useState('')
+  const { state, dispatch } = useGame();
+  const [nameInput, setNameInput] = useState('');
+  const [addError, setAddError] = useState('');
 
   function handleAdd() {
-    const trimmed = nameInput.trim()
+    const trimmed = nameInput.trim();
     if (!trimmed) {
-      setAddError('Name cannot be empty.')
-      return
+      setAddError('Name cannot be empty.');
+      return;
     }
     if (state.players.some((p) => p.name.toLowerCase() === trimmed.toLowerCase())) {
-      setAddError('That name is already taken.')
-      return
+      setAddError('That name is already taken.');
+      return;
     }
     if (state.players.length >= 10) {
-      setAddError('Maximum 10 players.')
-      return
+      setAddError('Maximum 10 players.');
+      return;
     }
-    dispatch({ type: 'ADD_PLAYER', payload: { name: trimmed } })
-    setNameInput('')
-    setAddError('')
+    dispatch({ type: 'ADD_PLAYER', payload: { name: trimmed } });
+    setNameInput('');
+    setAddError('');
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') {
-      e.preventDefault()
-      handleAdd()
+      e.preventDefault();
+      handleAdd();
     }
   }
 
   function handleSubmit(e: FormEvent) {
-    e.preventDefault()
-    if (state.players.length < 2) return
-    dispatch({ type: 'START_GAME' })
+    e.preventDefault();
+    if (state.players.length < 2) return;
+    dispatch({ type: 'START_GAME' });
   }
 
-  const canStart = state.players.length >= 2
+  const canStart = state.players.length >= 2;
 
   return (
     <div className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">
@@ -50,8 +50,8 @@ export function SetupScreen() {
           type="text"
           value={nameInput}
           onChange={(e) => {
-            setNameInput(e.target.value)
-            setAddError('')
+            setNameInput(e.target.value);
+            setAddError('');
           }}
           onKeyDown={handleKeyDown}
           placeholder="Player name"
@@ -109,5 +109,5 @@ export function SetupScreen() {
         </form>
       </div>
     </div>
-  )
+  );
 }

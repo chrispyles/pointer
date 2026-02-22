@@ -1,162 +1,162 @@
-import { screen, waitFor } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { GameScreen } from './GameScreen'
-import { renderWithGame, buildState } from '../../test/renderWithGame'
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { GameScreen } from './GameScreen';
+import { renderWithGame, buildState } from '../../test/renderWithGame';
 
 function twoPlayerGameState() {
   return buildState(
     { type: 'ADD_PLAYER', payload: { name: 'Alice' } },
     { type: 'ADD_PLAYER', payload: { name: 'Bob' } },
-    { type: 'START_GAME' },
-  )
+    { type: 'START_GAME' }
+  );
 }
 
 function setup() {
-  renderWithGame(<GameScreen />, twoPlayerGameState())
+  renderWithGame(<GameScreen />, twoPlayerGameState());
 }
 
 describe('GameScreen', () => {
   describe('rendering', () => {
     it('renders all player cards', () => {
-      setup()
-      expect(screen.getByText('Alice')).toBeInTheDocument()
-      expect(screen.getByText('Bob')).toBeInTheDocument()
-    })
+      setup();
+      expect(screen.getByText('Alice')).toBeInTheDocument();
+      expect(screen.getByText('Bob')).toBeInTheDocument();
+    });
 
     it('renders the End Game button', () => {
-      setup()
-      expect(screen.getByRole('button', { name: /End Game/i })).toBeInTheDocument()
-    })
+      setup();
+      expect(screen.getByRole('button', { name: /End Game/i })).toBeInTheDocument();
+    });
 
     it('renders initial scores of 0', () => {
-      setup()
-      const zeros = screen.getAllByText('0')
-      expect(zeros.length).toBeGreaterThanOrEqual(2)
-    })
-  })
+      setup();
+      const zeros = screen.getAllByText('0');
+      expect(zeros.length).toBeGreaterThanOrEqual(2);
+    });
+  });
 
   describe('score input flow', () => {
     it('opens the score input sheet when a player card is tapped', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      expect(screen.getByRole('dialog')).toBeInTheDocument()
-      expect(screen.getByText(/Enter score for Alice/i)).toBeInTheDocument()
-    })
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByText(/Enter score for Alice/i)).toBeInTheDocument();
+    });
 
     it('updates the score after submitting a positive delta', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      await userEvent.click(screen.getByRole('button', { name: '1' }))
-      await userEvent.click(screen.getByRole('button', { name: '3' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Done' }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: '1' }));
+      await userEvent.click(screen.getByRole('button', { name: '3' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() => {
-        expect(screen.getByText('13')).toBeInTheDocument()
-      })
-    })
+        expect(screen.getByText('13')).toBeInTheDocument();
+      });
+    });
 
     it('closes the sheet after submitting a score', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      await userEvent.click(screen.getByRole('button', { name: '5' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Done' }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: '5' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() => {
-        expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-      })
-    })
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      });
+    });
 
     it('does not update the score after cancelling', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      await userEvent.click(screen.getByRole('button', { name: '9' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-      const zeros = screen.getAllByText('0')
-      expect(zeros.length).toBeGreaterThanOrEqual(2)
-    })
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: '9' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      const zeros = screen.getAllByText('0');
+      expect(zeros.length).toBeGreaterThanOrEqual(2);
+    });
 
     it('shows the correct player name in the sheet', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Bob/i }))
-      expect(screen.getByText(/Enter score for Bob/i)).toBeInTheDocument()
-    })
-  })
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Bob/i }));
+      expect(screen.getByText(/Enter score for Bob/i)).toBeInTheDocument();
+    });
+  });
 
   describe('undo', () => {
     it('Undo button is disabled when no scores have been entered', () => {
-      setup()
-      expect(screen.getByRole('button', { name: /Undo last score/i })).toBeDisabled()
-    })
+      setup();
+      expect(screen.getByRole('button', { name: /Undo last score/i })).toBeDisabled();
+    });
 
     it('Undo button is enabled after a score is submitted', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      await userEvent.click(screen.getByRole('button', { name: '5' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Done' }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: '5' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() => {
-        expect(screen.getByRole('button', { name: /Undo last score/i })).not.toBeDisabled()
-      })
-    })
+        expect(screen.getByRole('button', { name: /Undo last score/i })).not.toBeDisabled();
+      });
+    });
 
     it('reverts the score when Undo is clicked', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      await userEvent.click(screen.getByRole('button', { name: '5' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Done' }))
-      await waitFor(() => expect(screen.getByText('5')).toBeInTheDocument())
-      await userEvent.click(screen.getByRole('button', { name: /Undo last score/i }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: '5' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+      await waitFor(() => expect(screen.getByText('5')).toBeInTheDocument());
+      await userEvent.click(screen.getByRole('button', { name: /Undo last score/i }));
       await waitFor(() => {
-        const zeros = screen.getAllByText('0')
-        expect(zeros.length).toBeGreaterThanOrEqual(2)
-      })
-    })
+        const zeros = screen.getAllByText('0');
+        expect(zeros.length).toBeGreaterThanOrEqual(2);
+      });
+    });
 
     it('shows a toast message after undoing', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }))
-      await userEvent.click(screen.getByRole('button', { name: '5' }))
-      await userEvent.click(screen.getByRole('button', { name: 'Done' }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: '5' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() =>
-        expect(screen.getByRole('button', { name: /Undo last score/i })).not.toBeDisabled(),
-      )
-      await userEvent.click(screen.getByRole('button', { name: /Undo last score/i }))
+        expect(screen.getByRole('button', { name: /Undo last score/i })).not.toBeDisabled()
+      );
+      await userEvent.click(screen.getByRole('button', { name: /Undo last score/i }));
       await waitFor(() => {
-        expect(screen.getByRole('status')).toBeInTheDocument()
-      })
-    })
-  })
+        expect(screen.getByRole('status')).toBeInTheDocument();
+      });
+    });
+  });
 
   describe('history', () => {
     it('History button opens the history sheet', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /View score history/i }))
-      expect(screen.getByRole('dialog')).toBeInTheDocument()
-      expect(screen.getByText('Score History')).toBeInTheDocument()
-    })
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /View score history/i }));
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByText('Score History')).toBeInTheDocument();
+    });
 
     it('History sheet closes when the close button is clicked', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /View score history/i }))
-      await userEvent.click(screen.getByRole('button', { name: /Close history/i }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /View score history/i }));
+      await userEvent.click(screen.getByRole('button', { name: /Close history/i }));
       await waitFor(() => {
-        expect(screen.queryByText('Score History')).not.toBeInTheDocument()
-      })
-    })
-  })
+        expect(screen.queryByText('Score History')).not.toBeInTheDocument();
+      });
+    });
+  });
 
   describe('End Game flow', () => {
     it('opens a confirmation sheet when End Game is clicked', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /End Game/i }))
-      expect(screen.getByRole('dialog')).toBeInTheDocument()
-      expect(screen.getByText(/End the game\?/i)).toBeInTheDocument()
-    })
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /End Game/i }));
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByText(/End the game\?/i)).toBeInTheDocument();
+    });
 
     it('closes the confirmation sheet when Cancel is clicked', async () => {
-      setup()
-      await userEvent.click(screen.getByRole('button', { name: /End Game/i }))
-      await userEvent.click(screen.getByRole('button', { name: /Cancel/i }))
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: /End Game/i }));
+      await userEvent.click(screen.getByRole('button', { name: /Cancel/i }));
       await waitFor(() => {
-        expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-      })
-    })
-  })
-})
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      });
+    });
+  });
+});

@@ -1,27 +1,27 @@
-import { useState } from 'react'
-import { useGame } from './state/GameContext'
-import { SetupScreen } from './components/setup/SetupScreen'
-import { GameScreen } from './components/game/GameScreen'
-import { SummaryScreen } from './components/summary/SummaryScreen'
-import { ConfirmSheet } from './components/shared/ConfirmSheet'
+import { useState } from 'react';
+import { useGame } from './state/GameContext';
+import { SetupScreen } from './components/setup/SetupScreen';
+import { GameScreen } from './components/game/GameScreen';
+import { SummaryScreen } from './components/summary/SummaryScreen';
+import { ConfirmSheet } from './components/shared/ConfirmSheet';
 
 function App() {
-  const { state, dispatch } = useGame()
+  const { state, dispatch } = useGame();
 
   // Show resume prompt when a non-setup game was loaded from localStorage
-  const [showResume] = useState(() => state.phase !== 'setup')
-  const [resumeOpen, setResumeOpen] = useState(showResume)
+  const [showResume] = useState(() => state.phase !== 'setup');
+  const [resumeOpen, setResumeOpen] = useState(showResume);
 
   function handleResume() {
-    setResumeOpen(false)
+    setResumeOpen(false);
   }
 
   function handleDiscard() {
-    dispatch({ type: 'NEW_GAME' })
-    setResumeOpen(false)
+    dispatch({ type: 'NEW_GAME' });
+    setResumeOpen(false);
   }
 
-  const playerCount = state.players.length
+  const playerCount = state.players.length;
 
   return (
     <>
@@ -39,7 +39,7 @@ function App() {
         onCancel={handleDiscard}
       />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

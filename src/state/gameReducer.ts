@@ -1,4 +1,4 @@
-import { type GameState, initialState } from './types'
+import { type GameState, initialState } from './types';
 
 export type GameAction =
   | { type: 'ADD_PLAYER'; payload: { name: string } }
@@ -8,32 +8,32 @@ export type GameAction =
   | { type: 'UNDO_SCORE' }
   | { type: 'END_GAME' }
   | { type: 'PLAY_AGAIN' }
-  | { type: 'NEW_GAME' }
+  | { type: 'NEW_GAME' };
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'ADD_PLAYER': {
-      const id = crypto.randomUUID()
+      const id = crypto.randomUUID();
       return {
         ...state,
         players: [...state.players, { id, name: action.payload.name }],
         scores: { ...state.scores, [id]: 0 },
-      }
+      };
     }
 
     case 'REMOVE_PLAYER': {
-      const newScores = { ...state.scores }
-      delete newScores[action.payload.id]
+      const newScores = { ...state.scores };
+      delete newScores[action.payload.id];
       return {
         ...state,
         players: state.players.filter((p) => p.id !== action.payload.id),
         scores: newScores,
         history: state.history.filter((e) => e.playerId !== action.payload.id),
-      }
+      };
     }
 
     case 'START_GAME':
-      return { ...state, phase: 'game' }
+      return { ...state, phase: 'game' };
 
     case 'UPDATE_SCORE':
       return {
@@ -43,11 +43,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           [action.payload.id]: state.scores[action.payload.id] + action.payload.delta,
         },
         history: [...state.history, { playerId: action.payload.id, delta: action.payload.delta }],
-      }
+      };
 
     case 'UNDO_SCORE': {
-      if (state.history.length === 0) return state
-      const last = state.history[state.history.length - 1]
+      if (state.history.length === 0) return state;
+      const last = state.history[state.history.length - 1];
       return {
         ...state,
         scores: {
@@ -55,11 +55,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           [last.playerId]: state.scores[last.playerId] - last.delta,
         },
         history: state.history.slice(0, -1),
-      }
+      };
     }
 
     case 'END_GAME':
-      return { ...state, phase: 'summary' }
+      return { ...state, phase: 'summary' };
 
     case 'PLAY_AGAIN':
       return {
@@ -67,12 +67,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         phase: 'game',
         scores: Object.fromEntries(state.players.map((p) => [p.id, 0])),
         history: [],
-      }
+      };
 
     case 'NEW_GAME':
-      return initialState
+      return initialState;
 
     default:
-      return state
+      return state;
   }
 }

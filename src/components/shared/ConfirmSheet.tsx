@@ -1,17 +1,17 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react';
 
 interface ConfirmSheetProps {
-  open: boolean
-  title: string
-  description?: string
-  confirmLabel: string
-  cancelLabel?: string
-  onConfirm: () => void
-  onCancel: () => void
-  destructive?: boolean
+  open: boolean;
+  title: string;
+  description?: string;
+  confirmLabel: string;
+  cancelLabel?: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+  destructive?: boolean;
 }
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function ConfirmSheet({
   open,
@@ -23,55 +23,59 @@ export function ConfirmSheet({
   onCancel,
   destructive = false,
 }: ConfirmSheetProps) {
-  const sheetRef = useRef<HTMLDivElement>(null)
-  const previousFocusRef = useRef<Element | null>(null)
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<Element | null>(null);
 
   useEffect(() => {
     if (open) {
-      previousFocusRef.current = document.activeElement
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
-      focusable?.[0]?.focus()
+      previousFocusRef.current = document.activeElement;
+      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+      focusable?.[0]?.focus();
     } else {
       if (previousFocusRef.current instanceof HTMLElement) {
-        previousFocusRef.current.focus()
+        previousFocusRef.current.focus();
       }
     }
-  }, [open])
+  }, [open]);
 
   useEffect(() => {
-    if (!open) return
+    if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onCancel()
-        return
+        onCancel();
+        return;
       }
-      if (e.key !== 'Tab') return
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
-      if (!focusable || focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
+      if (e.key !== 'Tab') return;
+      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (!focusable || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
       if (e.shiftKey) {
         if (document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
+          e.preventDefault();
+          last.focus();
         }
       } else {
         if (document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
+          e.preventDefault();
+          first.focus();
         }
       }
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, onCancel])
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open, onCancel]);
 
-  if (!open) return null
+  if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end">
       {/* Backdrop */}
-      <div className="animate-fade-in absolute inset-0 bg-black/50" onClick={onCancel} aria-hidden="true" />
+      <div
+        className="animate-fade-in absolute inset-0 bg-black/50"
+        onClick={onCancel}
+        aria-hidden="true"
+      />
 
       {/* Sheet */}
       <div
@@ -108,5 +112,5 @@ export function ConfirmSheet({
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,9 +1,9 @@
-import { useGame } from '../../state/GameContext'
+import { useGame } from '../../state/GameContext';
 
 export function SummaryScreen() {
-  const { state, dispatch } = useGame()
+  const { state, dispatch } = useGame();
 
-  const ranked = [...state.players].sort((a, b) => state.scores[b.id] - state.scores[a.id])
+  const ranked = [...state.players].sort((a, b) => state.scores[b.id] - state.scores[a.id]);
 
   return (
     <div className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">
@@ -13,7 +13,7 @@ export function SummaryScreen() {
       {/* Ranked player list */}
       <div className="flex flex-col gap-3">
         {ranked.map((player, index) => {
-          const isWinner = index === 0
+          const isWinner = index === 0;
           return (
             <div
               key={player.id}
@@ -55,7 +55,7 @@ export function SummaryScreen() {
                 {state.scores[player.id]}
               </span>
             </div>
-          )
+          );
         })}
       </div>
 
@@ -77,5 +77,5 @@ export function SummaryScreen() {
         </button>
       </div>
     </div>
-  )
+  );
 }

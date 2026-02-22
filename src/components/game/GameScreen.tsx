@@ -1,55 +1,55 @@
-import { useState } from 'react'
-import { useGame } from '../../state/GameContext'
-import { PlayerCard } from './PlayerCard'
-import { ConfirmSheet } from '../shared/ConfirmSheet'
-import { ScoreInputSheet } from '../shared/ScoreInputSheet'
-import { HistorySheet } from './HistorySheet'
-import { Toast } from '../shared/Toast'
+import { useState } from 'react';
+import { useGame } from '../../state/GameContext';
+import { PlayerCard } from './PlayerCard';
+import { ConfirmSheet } from '../shared/ConfirmSheet';
+import { ScoreInputSheet } from '../shared/ScoreInputSheet';
+import { HistorySheet } from './HistorySheet';
+import { Toast } from '../shared/Toast';
 
 export function GameScreen() {
-  const { state, dispatch } = useGame()
-  const [confirmOpen, setConfirmOpen] = useState(false)
-  const [activePlayerId, setActivePlayerId] = useState<string | null>(null)
-  const [historyOpen, setHistoryOpen] = useState(false)
+  const { state, dispatch } = useGame();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [activePlayerId, setActivePlayerId] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; visible: boolean }>({
     message: '',
     visible: false,
-  })
+  });
 
-  const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null
+  const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null;
 
   // Compute leader: player with the highest score (ties go to first in list)
   const leaderId = state.players.reduce<string | null>((best, player) => {
-    if (best === null) return player.id
-    return state.scores[player.id] > state.scores[best] ? player.id : best
-  }, null)
+    if (best === null) return player.id;
+    return state.scores[player.id] > state.scores[best] ? player.id : best;
+  }, null);
 
-  const canUndo = state.history.length > 0
+  const canUndo = state.history.length > 0;
 
   function handleEndGame() {
-    setConfirmOpen(false)
-    dispatch({ type: 'END_GAME' })
+    setConfirmOpen(false);
+    dispatch({ type: 'END_GAME' });
   }
 
   function handleScoreSubmit(delta: number) {
-    if (!activePlayerId) return
-    dispatch({ type: 'UPDATE_SCORE', payload: { id: activePlayerId, delta } })
-    setActivePlayerId(null)
+    if (!activePlayerId) return;
+    dispatch({ type: 'UPDATE_SCORE', payload: { id: activePlayerId, delta } });
+    setActivePlayerId(null);
   }
 
   function handleUndo() {
-    if (!canUndo) return
-    const last = state.history[state.history.length - 1]
-    const player = state.players.find((p) => p.id === last.playerId)
-    dispatch({ type: 'UNDO_SCORE' })
+    if (!canUndo) return;
+    const last = state.history[state.history.length - 1];
+    const player = state.players.find((p) => p.id === last.playerId);
+    dispatch({ type: 'UNDO_SCORE' });
 
-    const sign = last.delta >= 0 ? '+' : '−'
-    const abs = Math.abs(last.delta)
-    const name = player?.name ?? 'Unknown'
-    const message = `Undone: ${sign}${abs} for ${name}`
+    const sign = last.delta >= 0 ? '+' : '−';
+    const abs = Math.abs(last.delta);
+    const name = player?.name ?? 'Unknown';
+    const message = `Undone: ${sign}${abs} for ${name}`;
 
-    setToast({ message, visible: true })
-    setTimeout(() => setToast((t) => ({ ...t, visible: false })), 2000)
+    setToast({ message, visible: true });
+    setTimeout(() => setToast((t) => ({ ...t, visible: false })), 2000);
   }
 
   return (
@@ -134,5 +134,5 @@ export function GameScreen() {
         onClose={() => setHistoryOpen(false)}
       />
     </div>
-  )
+  );
 }

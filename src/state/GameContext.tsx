@@ -1,52 +1,52 @@
-import { createContext, useContext, useEffect, useReducer } from 'react'
-import type { Dispatch, ReactNode } from 'react'
-import { gameReducer, type GameAction } from './gameReducer'
-import { type GameState, initialState } from './types'
+import { createContext, useContext, useEffect, useReducer } from 'react';
+import type { Dispatch, ReactNode } from 'react';
+import { gameReducer, type GameAction } from './gameReducer';
+import { type GameState, initialState } from './types';
 
-const STORAGE_KEY = 'pointer-game-state'
+const STORAGE_KEY = 'pointer-game-state';
 
 function loadInitialState(): GameState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw) as GameState
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw) as GameState;
   } catch {
     // Corrupted data — fall through to initialState
   }
-  return initialState
+  return initialState;
 }
 
 interface GameContextValue {
-  state: GameState
-  dispatch: Dispatch<GameAction>
+  state: GameState;
+  dispatch: Dispatch<GameAction>;
 }
 
-const GameContext = createContext<GameContextValue | null>(null)
+const GameContext = createContext<GameContextValue | null>(null);
 
 interface GameProviderProps {
-  children: ReactNode
+  children: ReactNode;
   /** Override the initial state (used in tests). When omitted, loads from localStorage. */
-  initialState?: GameState
+  initialState?: GameState;
 }
 
 export function GameProvider({ children, initialState: initOverride }: GameProviderProps) {
   const [state, dispatch] = useReducer(
     gameReducer,
     undefined,
-    () => initOverride ?? loadInitialState(),
-  )
+    () => initOverride ?? loadInitialState()
+  );
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-  }, [state])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [state]);
 
-  return <GameContext.Provider value={{ state, dispatch }}>{children}</GameContext.Provider>
+  return <GameContext.Provider value={{ state, dispatch }}>{children}</GameContext.Provider>;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
 export function useGame(): GameContextValue {
-  const ctx = useContext(GameContext)
+  const ctx = useContext(GameContext);
   if (!ctx) {
-    throw new Error('useGame must be used within a GameProvider')
+    throw new Error('useGame must be used within a GameProvider');
   }
-  return ctx
+  return ctx;
 }

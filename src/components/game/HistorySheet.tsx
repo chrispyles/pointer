@@ -1,73 +1,73 @@
-import { useEffect, useRef } from 'react'
-import type { Player, ScoreEntry } from '../../state/types'
+import { useEffect, useRef } from 'react';
+import type { Player, ScoreEntry } from '../../state/types';
 
 interface HistorySheetProps {
-  open: boolean
-  players: Player[]
-  history: ScoreEntry[]
-  onClose: () => void
+  open: boolean;
+  players: Player[];
+  history: ScoreEntry[];
+  onClose: () => void;
 }
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function HistorySheet({ open, players, history, onClose }: HistorySheetProps) {
-  const sheetRef = useRef<HTMLDivElement>(null)
-  const previousFocusRef = useRef<Element | null>(null)
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<Element | null>(null);
 
   useEffect(() => {
     if (open) {
-      previousFocusRef.current = document.activeElement
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
-      focusable?.[0]?.focus()
+      previousFocusRef.current = document.activeElement;
+      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+      focusable?.[0]?.focus();
     } else {
       if (previousFocusRef.current instanceof HTMLElement) {
-        previousFocusRef.current.focus()
+        previousFocusRef.current.focus();
       }
     }
-  }, [open])
+  }, [open]);
 
   useEffect(() => {
-    if (!open) return
+    if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose()
-        return
+        onClose();
+        return;
       }
-      if (e.key !== 'Tab') return
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
-      if (!focusable || focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
+      if (e.key !== 'Tab') return;
+      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (!focusable || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
       if (e.shiftKey) {
         if (document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
+          e.preventDefault();
+          last.focus();
         }
       } else {
         if (document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
+          e.preventDefault();
+          first.focus();
         }
       }
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, onClose])
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
 
-  if (!open) return null
+  if (!open) return null;
 
-  const playerMap = Object.fromEntries(players.map((p) => [p.id, p.name]))
+  const playerMap = Object.fromEntries(players.map((p) => [p.id, p.name]));
 
   // Compute cumulative totals by walking history forward, then display reversed
-  const cumulatives: number[] = []
-  const running: Record<string, number> = {}
+  const cumulatives: number[] = [];
+  const running: Record<string, number> = {};
   for (const entry of history) {
-    running[entry.playerId] = (running[entry.playerId] ?? 0) + entry.delta
-    cumulatives.push(running[entry.playerId])
+    running[entry.playerId] = (running[entry.playerId] ?? 0) + entry.delta;
+    cumulatives.push(running[entry.playerId]);
   }
 
-  const reversedHistory = [...history].reverse()
-  const reversedCumulatives = [...cumulatives].reverse()
+  const reversedHistory = [...history].reverse();
+  const reversedCumulatives = [...cumulatives].reverse();
 
   return (
     <div className="fixed inset-0 z-50 flex items-end">
@@ -108,9 +108,9 @@ export function HistorySheet({ open, players, history, onClose }: HistorySheetPr
           ) : (
             <div className="flex flex-col gap-0.5" role="list" aria-label="Score history">
               {reversedHistory.map((entry, i) => {
-                const cumulative = reversedCumulatives[i]
-                const name = playerMap[entry.playerId] ?? 'Unknown'
-                const positive = entry.delta >= 0
+                const cumulative = reversedCumulatives[i];
+                const name = playerMap[entry.playerId] ?? 'Unknown';
+                const positive = entry.delta >= 0;
                 return (
                   <div
                     key={i}
@@ -124,19 +124,20 @@ export function HistorySheet({ open, players, history, onClose }: HistorySheetPr
                           positive ? 'text-emerald-400' : 'text-rose-400'
                         }`}
                       >
-                        {positive ? '+' : '−'}{Math.abs(entry.delta)}
+                        {positive ? '+' : '−'}
+                        {Math.abs(entry.delta)}
                       </span>
                       <span className="w-10 text-right text-sm tabular-nums text-zinc-400">
                         {cumulative}
                       </span>
                     </div>
                   </div>
-                )
+                );
               })}
             </div>
           )}
         </div>
       </div>
     </div>
-  )
+  );
 }

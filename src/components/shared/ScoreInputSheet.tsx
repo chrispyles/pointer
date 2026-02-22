@@ -1,91 +1,93 @@
-import { useEffect, useRef, useState } from 'react'
-import type { ScoreInputProps } from './ScoreInputProps'
+import { useEffect, useRef, useState } from 'react';
+import type { ScoreInputProps } from './ScoreInputProps';
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function ScoreInputSheet({ open, playerName, onSubmit, onCancel }: ScoreInputProps) {
-  const [digits, setDigits] = useState('')
-  const [positive, setPositive] = useState(true)
-  const sheetRef = useRef<HTMLDivElement>(null)
-  const previousFocusRef = useRef<Element | null>(null)
+  const [digits, setDigits] = useState('');
+  const [positive, setPositive] = useState(true);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<Element | null>(null);
 
   // Focus management: trap focus inside sheet, restore on close
   useEffect(() => {
     if (open) {
-      previousFocusRef.current = document.activeElement
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
-      focusable?.[0]?.focus()
+      previousFocusRef.current = document.activeElement;
+      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+      focusable?.[0]?.focus();
     } else {
       if (previousFocusRef.current instanceof HTMLElement) {
-        previousFocusRef.current.focus()
+        previousFocusRef.current.focus();
       }
     }
-  }, [open])
+  }, [open]);
 
   useEffect(() => {
-    if (!open) return
+    if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onCancel()
-        return
+        onCancel();
+        return;
       }
-      if (e.key !== 'Tab') return
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
-      if (!focusable || focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
+      if (e.key !== 'Tab') return;
+      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (!focusable || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
       if (e.shiftKey) {
         if (document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
+          e.preventDefault();
+          last.focus();
         }
       } else {
         if (document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
+          e.preventDefault();
+          first.focus();
         }
       }
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [open, onCancel])
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open, onCancel]);
 
   function handleDigit(d: string) {
     // No leading zeros
-    if (digits === '' && d === '0') return
+    if (digits === '' && d === '0') return;
     // Max 4 digits
-    if (digits.length >= 4) return
-    setDigits((prev) => prev + d)
+    if (digits.length >= 4) return;
+    setDigits((prev) => prev + d);
   }
 
   function handleBackspace() {
-    setDigits((prev) => prev.slice(0, -1))
+    setDigits((prev) => prev.slice(0, -1));
   }
 
   function handleToggleSign() {
-    setPositive((prev) => !prev)
+    setPositive((prev) => !prev);
   }
 
   function handleSubmit() {
-    if (!canSubmit) return
-    const value = parseInt(digits, 10)
-    onSubmit(positive ? value : -value)
+    if (!canSubmit) return;
+    const value = parseInt(digits, 10);
+    onSubmit(positive ? value : -value);
   }
 
-  const canSubmit = digits !== '' && parseInt(digits, 10) !== 0
+  const canSubmit = digits !== '' && parseInt(digits, 10) !== 0;
 
-  const displayValue = digits === ''
-    ? null
-    : (positive ? '+' : '−') + digits
+  const displayValue = digits === '' ? null : (positive ? '+' : '−') + digits;
 
-  if (!open) return null
+  if (!open) return null;
 
-  const numpadKeys = ['7', '8', '9', '4', '5', '6', '1', '2', '3']
+  const numpadKeys = ['7', '8', '9', '4', '5', '6', '1', '2', '3'];
 
   return (
     <div className="fixed inset-0 z-50 flex items-end">
       {/* Backdrop */}
-      <div className="animate-fade-in absolute inset-0 bg-black/50" onClick={onCancel} aria-hidden="true" />
+      <div
+        className="animate-fade-in absolute inset-0 bg-black/50"
+        onClick={onCancel}
+        aria-hidden="true"
+      />
 
       {/* Sheet */}
       <div
@@ -95,10 +97,7 @@ export function ScoreInputSheet({ open, playerName, onSubmit, onCancel }: ScoreI
         aria-labelledby="score-input-title"
         className="animate-slide-up relative w-full rounded-t-2xl bg-zinc-900 p-5 shadow-xl"
       >
-        <h2
-          id="score-input-title"
-          className="mb-4 text-base font-semibold text-zinc-300"
-        >
+        <h2 id="score-input-title" className="mb-4 text-base font-semibold text-zinc-300">
           Enter score for {playerName}
         </h2>
 
@@ -134,9 +133,7 @@ export function ScoreInputSheet({ open, playerName, onSubmit, onCancel }: ScoreI
             type="button"
             onClick={handleToggleSign}
             className={`flex min-h-14 items-center justify-center rounded-xl text-xl font-bold active:opacity-70 ${
-              positive
-                ? 'bg-zinc-800 text-white'
-                : 'bg-rose-900/60 text-rose-300'
+              positive ? 'bg-zinc-800 text-white' : 'bg-rose-900/60 text-rose-300'
             }`}
             aria-label="Toggle sign"
           >
@@ -181,5 +178,5 @@ export function ScoreInputSheet({ open, playerName, onSubmit, onCancel }: ScoreI
         </div>
       </div>
     </div>
-  )
+  );
 }

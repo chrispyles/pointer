@@ -1,28 +1,28 @@
-import { useEffect, useRef } from 'react'
-import type { Player } from '../../state/types'
+import { useEffect, useRef } from 'react';
+import type { Player } from '../../state/types';
 
 interface PlayerCardProps {
-  player: Player
-  score: number
-  isLeader: boolean
-  onScoreInput: () => void
+  player: Player;
+  score: number;
+  isLeader: boolean;
+  onScoreInput: () => void;
 }
 
 export function PlayerCard({ player, score, isLeader, onScoreInput }: PlayerCardProps) {
-  const prevScore = useRef(score)
-  const scoreRef = useRef<HTMLSpanElement>(null)
+  const prevScore = useRef(score);
+  const scoreRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (score !== prevScore.current) {
-      prevScore.current = score
-      const el = scoreRef.current
-      if (!el) return
+      prevScore.current = score;
+      const el = scoreRef.current;
+      if (!el) return;
       // Remove and re-add to restart the CSS animation on each score change
-      el.classList.remove('animate-score-flash')
-      void el.offsetWidth // force reflow so animation restarts
-      el.classList.add('animate-score-flash')
+      el.classList.remove('animate-score-flash');
+      void el.offsetWidth; // force reflow so animation restarts
+      el.classList.add('animate-score-flash');
     }
-  }, [score])
+  }, [score]);
 
   return (
     <div
@@ -57,5 +57,5 @@ export function PlayerCard({ player, score, isLeader, onScoreInput }: PlayerCard
         )}
       </button>
     </div>
-  )
+  );
 }

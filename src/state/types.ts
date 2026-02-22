@@ -1,20 +1,20 @@
-export type GamePhase = 'setup' | 'game' | 'summary'
+export type GamePhase = 'setup' | 'game' | 'summary';
 
 export interface Player {
-  id: string
-  name: string
+  id: string;
+  name: string;
 }
 
 export interface ScoreEntry {
-  playerId: string
-  delta: number
+  playerId: string;
+  delta: number;
 }
 
 export interface GameState {
-  phase: GamePhase
-  players: Player[]
-  scores: Record<string, number>
-  history: ScoreEntry[]
+  phase: GamePhase;
+  players: Player[];
+  scores: Record<string, number>;
+  history: ScoreEntry[];
 }
 
 export const initialState: GameState = {
@@ -22,4 +22,4 @@ export const initialState: GameState = {
   players: [],
   scores: {},
   history: [],
-}
+};
