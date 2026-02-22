@@ -1,8 +1,6 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useGame } from '../../state/GameContext'
 
-const INCREMENT_OPTIONS = [1, 5, 10, 25, 50, 100]
-
 export function SetupScreen() {
   const { state, dispatch } = useGame()
   const [nameInput, setNameInput] = useState('')
@@ -92,28 +90,6 @@ export function SetupScreen() {
           ))}
         </ul>
       )}
-
-      {/* Score increment selector */}
-      <div className="mt-6">
-        <p className="mb-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">Score increment</p>
-        <div role="group" aria-label="Score increment" className="flex flex-wrap gap-2">
-          {INCREMENT_OPTIONS.map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => dispatch({ type: 'SET_INCREMENT', payload: { increment: value } })}
-              className={`min-h-12 min-w-12 rounded-xl px-4 text-base font-semibold ${
-                state.increment === value
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-zinc-100 text-zinc-700 active:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:active:bg-zinc-700'
-              }`}
-              aria-pressed={state.increment === value}
-            >
-              {value}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {/* Start Game */}
       <div className="mt-auto pt-8">

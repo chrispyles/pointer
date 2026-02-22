@@ -2,10 +2,21 @@ import { useState } from 'react'
 import { useGame } from '../../state/GameContext'
 import { PlayerCard } from './PlayerCard'
 import { ConfirmSheet } from '../shared/ConfirmSheet'
+import { ScoreInputSheet } from '../shared/ScoreInputSheet'
+import { HistorySheet } from './HistorySheet'
+import { Toast } from '../shared/Toast'
 
 export function GameScreen() {
   const { state, dispatch } = useGame()
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [activePlayerId, setActivePlayerId] = useState<string | null>(null)
+  const [historyOpen, setHistoryOpen] = useState(false)
+  const [toast, setToast] = useState<{ message: string; visible: boolean }>({
+    message: '',
+    visible: false,
+  })
+
+  const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null
 
   // Compute leader: player with the highest score (ties go to first in list)
   const leaderId = state.players.reduce<string | null>((best, player) => {
@@ -13,9 +24,32 @@ export function GameScreen() {
     return state.scores[player.id] > state.scores[best] ? player.id : best
   }, null)
 
+  const canUndo = state.history.length > 0
+
   function handleEndGame() {
     setConfirmOpen(false)
     dispatch({ type: 'END_GAME' })
+  }
+
+  function handleScoreSubmit(delta: number) {
+    if (!activePlayerId) return
+    dispatch({ type: 'UPDATE_SCORE', payload: { id: activePlayerId, delta } })
+    setActivePlayerId(null)
+  }
+
+  function handleUndo() {
+    if (!canUndo) return
+    const last = state.history[state.history.length - 1]
+    const player = state.players.find((p) => p.id === last.playerId)
+    dispatch({ type: 'UNDO_SCORE' })
+
+    const sign = last.delta >= 0 ? '+' : '−'
+    const abs = Math.abs(last.delta)
+    const name = player?.name ?? 'Unknown'
+    const message = `Undone: ${sign}${abs} for ${name}`
+
+    setToast({ message, visible: true })
+    setTimeout(() => setToast((t) => ({ ...t, visible: false })), 2000)
   }
 
   return (
@@ -25,22 +59,47 @@ export function GameScreen() {
       </header>
 
       {/* Scrollable player list */}
-      <main className="flex-1 overflow-y-auto px-4 pb-24">
+      <main className="flex-1 overflow-y-auto px-4 pb-32">
         <div className="flex flex-col gap-3">
           {state.players.map((player) => (
             <PlayerCard
               key={player.id}
               player={player}
               score={state.scores[player.id]}
-              increment={state.increment}
               isLeader={player.id === leaderId}
+              onScoreInput={() => setActivePlayerId(player.id)}
             />
           ))}
         </div>
       </main>
 
+      {/* Toast */}
+      <Toast message={toast.message} visible={toast.visible} />
+
       {/* Fixed bottom action bar */}
       <div className="fixed bottom-0 left-0 right-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
+        {/* Secondary row: Undo + History */}
+        <div className="mb-3 flex gap-2">
+          <button
+            type="button"
+            onClick={handleUndo}
+            disabled={!canUndo}
+            className="min-h-10 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
+            aria-label="Undo last score"
+          >
+            Undo ↩
+          </button>
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(true)}
+            className="min-h-10 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
+            aria-label="View score history"
+          >
+            History ≡
+          </button>
+        </div>
+
+        {/* Primary row: End Game */}
         <button
           type="button"
           onClick={() => setConfirmOpen(true)}
@@ -58,6 +117,21 @@ export function GameScreen() {
         onConfirm={handleEndGame}
         onCancel={() => setConfirmOpen(false)}
         destructive
+      />
+
+      <ScoreInputSheet
+        key={activePlayerId ?? 'closed'}
+        open={activePlayerId !== null}
+        playerName={activePlayer?.name ?? ''}
+        onSubmit={handleScoreSubmit}
+        onCancel={() => setActivePlayerId(null)}
+      />
+
+      <HistorySheet
+        open={historyOpen}
+        players={state.players}
+        history={state.history}
+        onClose={() => setHistoryOpen(false)}
       />
     </div>
   )
