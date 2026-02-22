@@ -5,16 +5,21 @@ export interface Player {
   name: string
 }
 
+export interface ScoreEntry {
+  playerId: string
+  delta: number
+}
+
 export interface GameState {
   phase: GamePhase
   players: Player[]
   scores: Record<string, number>
-  increment: number
+  history: ScoreEntry[]
 }
 
 export const initialState: GameState = {
   phase: 'setup',
   players: [],
   scores: {},
-  increment: 1,
+  history: [],
 }
