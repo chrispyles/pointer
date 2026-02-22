@@ -96,6 +96,7 @@ export function ConfirmSheet({
         )}
         <div className="mt-6 flex flex-col gap-3">
           <button
+            type="button"
             onClick={onConfirm}
             className={`min-h-12 w-full rounded-xl px-4 py-3 text-base font-semibold text-white ${
               destructive ? 'bg-red-600 active:bg-red-700' : 'bg-indigo-600 active:bg-indigo-700'
@@ -104,6 +105,7 @@ export function ConfirmSheet({
             {confirmLabel}
           </button>
           <button
+            type="button"
             onClick={onCancel}
             className="min-h-12 w-full rounded-xl bg-zinc-100 px-4 py-3 text-base font-semibold text-zinc-900 active:bg-zinc-200 dark:bg-zinc-800 dark:text-white dark:active:bg-zinc-700"
           >
