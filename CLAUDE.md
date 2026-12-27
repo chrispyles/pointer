@@ -8,10 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Tech Stack
 
-- **React 18** + **TypeScript** with **Vite** as the build tool
+- **React 19** + **TypeScript** with **Vite** as the build tool
 - **Tailwind CSS v4** for styling (utility-first, mobile-first)
 - **React `useReducer` + Context API** for state management (no external state libraries)
-- **`localStorage`** for persistence via a custom `useGameState` hook
+- **`localStorage`** for persistence, handled in `GameProvider` (`src/state/GameContext.tsx`)
 - **`vite-plugin-pwa`** for service worker + web manifest generation
 - **Jest** + **Babel** + **React Testing Library** for testing
 - **ESLint** + **Prettier** for linting/formatting
@@ -19,19 +19,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Once the project is scaffolded, the expected commands are:
-
 ```bash
 npm run dev        # Start Vite development server
 npm run build      # Production build
 npm run preview    # Preview production build locally
-npm run test       # Run Jest test suite (watch mode)
+npm run test       # Run Jest once; add `-- --watch` for watch mode
 npm run test:run   # Run Jest once (CI mode)
-npm run coverage   # Run Jest with coverage report
+npm run coverage   # Run Jest with coverage and enforce thresholds
 npm run test -- src/path/to/file.test.tsx  # Run a single test file
 npm run lint       # ESLint
 npm run format     # Prettier
+npm run format:check  # Check formatting without writing
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint, the formatting check, coverage and the build on every pull request.
 
 ## Architecture
 
@@ -45,9 +46,9 @@ Three top-level screens managed via state (no router needed):
 
 ### State Management
 
-Game state lives in a single reducer (`src/state/gameReducer.ts`) consumed via Context. State shape includes players and scores. The custom `useGameState` hook auto-saves to `localStorage` on every state change and exposes a resume prompt on load.
+Game state lives in a single reducer (`src/state/gameReducer.ts`) consumed via Context. State holds the phase, players, scores and score history. `GameProvider` loads saved state from `localStorage` and saves on every change; components read it with `useGame()`. `App.tsx` shows the resume prompt on load.
 
-Key reducer actions: `ADD_PLAYER`, `REMOVE_PLAYER`, `UPDATE_SCORE`, `START_GAME`, `END_GAME`, `PLAY_AGAIN`, `NEW_GAME`.
+Key reducer actions: `ADD_PLAYER`, `REMOVE_PLAYER`, `UPDATE_SCORE`, `UNDO_SCORE`, `START_GAME`, `END_GAME`, `PLAY_AGAIN`, `NEW_GAME`.
 
 ### Score Input
 
@@ -65,11 +66,11 @@ Tapping a player card opens a bottom sheet (`ScoreInputSheet`) with a 3×4 numpa
 - Dark mode via `prefers-color-scheme`; game screen defaults to dark
 - Minimum 4.5:1 contrast ratio for all text
 
-## Implementation Milestones
+## Planning
 
-1. **Milestone 1 — Playable Core:** Scaffold + Setup/Game/Summary screens with in-memory state
-2. **Milestone 2 — Polish & Persistence:** Configurable increment, long-press, undo, score history drawer, `localStorage`, leader highlight, animations, dark mode
-3. **Milestone 3 — PWA & Testing:** `vite-plugin-pwa`, Vitest suite (≥80% coverage on state logic), accessibility audit, Lighthouse ≥90
+- `openspec/specs/` is the source of truth for behaviour. Read the relevant spec before changing a feature.
+- Plan behaviour changes as an OpenSpec change in `openspec/changes/` before writing code, and archive it once built.
+- Past milestones are in `openspec/changes/archive/`. Unchecked items in their `tasks.md` files were not met or not confirmed at the time; later changes may have fixed them.
 
 ## Testing
 
@@ -97,7 +98,7 @@ Tapping a player card opens a bottom sheet (`ScoreInputSheet`) with a 3×4 numpa
 
 ```bash
 npm run test:run          # Single run (use in CI and before committing)
-npm run test              # Watch mode during development
+npm run test -- --watch   # Watch mode during development
 npm run test -- Foo       # Run only tests matching "Foo"
 ```
 
@@ -107,7 +108,7 @@ Tests focus on **behaviour** (what the user sees and does), not implementation d
 
 ## Workflow
 
-After completing each item in a milestone todo list, create a git commit for that item before moving on to the next one.
+After completing each item in a change's `tasks.md`, create a git commit for that item before moving on to the next one.
 
 ## Key Design Decisions
 

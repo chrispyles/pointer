@@ -11,6 +11,7 @@
     "coverage": "jest --coverage",
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
     "preview": "vite preview"
   },
   "dependencies": {

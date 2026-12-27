@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# Pointer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pointer keeps score for card games such as Hearts, Spades and Poker. It is built for one-handed use on a phone, runs entirely in the browser, and needs no account.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 2–10 named players
+- An on-screen numpad for each round's score, positive or negative
+- Undo, plus a history of every score with running totals
+- Games saved on your device, so a refresh does not lose them
+- Ranked final scores, with the option to replay with the same players
+- Light and dark mode
+- Set up to be installed on a phone and used offline
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+You need Node.js 24 and npm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Check types and build for production |
+| `npm run preview` | Serve the production build locally |
+| `npm run test:run` | Run the tests once |
+| `npm run coverage` | Run the tests and enforce coverage limits |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format the source with Prettier |
+| `npm run format:check` | Check formatting without changing files |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+GitHub Actions runs linting, the formatting check, tests with coverage, and the build on every pull request.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## How it is built
+
+React and TypeScript, built with Vite and styled with Tailwind CSS. Game state lives in one reducer and is saved to `localStorage`. There is no backend.
+
+| Path | Contents |
+|---|---|
+| `src/state/` | Reducer, types, and saving and loading |
+| `src/components/` | Setup, game and summary screens, plus shared sheets |
+| `openspec/specs/` | What the app should do |
+| `openspec/changes/` | Planned and past changes |
+
+Changes in behaviour are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec) before they are built. See `CLAUDE.md` for coding and testing conventions.
