@@ -2,7 +2,7 @@
 
 ## 1. Protect the saved game
 
-- [ ] 1.1 Add `onDismiss` to `ConfirmSheet`, defaulting to `onCancel`; verify tests cover backdrop and Escape with and without it
+- [x] 1.1 Add `onDismiss` to `ConfirmSheet`, defaulting to `onCancel`; verify tests cover backdrop and Escape with and without it
 - [ ] 1.2 Pass the resume handler as `onDismiss` in `App.tsx`; verify a new `src/App.test.tsx` covers Resume, Start fresh, backdrop, Escape and no prompt on a new setup
 
 ## 2. Undo message and button sizes

@@ -8,6 +8,8 @@ interface ConfirmSheetProps {
   cancelLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
+  /** Called on backdrop tap or Escape. Defaults to onCancel; set it when cancelling is destructive. */
+  onDismiss?: () => void;
   destructive?: boolean;
 }
 
@@ -21,6 +23,7 @@ export function ConfirmSheet({
   cancelLabel = 'Cancel',
   onConfirm,
   onCancel,
+  onDismiss = onCancel,
   destructive = false,
 }: ConfirmSheetProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -42,7 +45,7 @@ export function ConfirmSheet({
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onCancel();
+        onDismiss();
         return;
       }
       if (e.key !== 'Tab') return;
@@ -64,7 +67,7 @@ export function ConfirmSheet({
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [open, onCancel]);
+  }, [open, onDismiss]);
 
   if (!open) return null;
 
@@ -73,7 +76,7 @@ export function ConfirmSheet({
       {/* Backdrop */}
       <div
         className="animate-fade-in absolute inset-0 bg-black/50"
-        onClick={onCancel}
+        onClick={onDismiss}
         aria-hidden="true"
       />
 
