@@ -59,8 +59,9 @@ export function GameScreen() {
 
   return (
     <div className="flex h-dvh flex-col bg-zinc-950">
-      <header className="shrink-0 px-4 py-2">
+      <header className="relative shrink-0 px-4 py-2">
         <h1 className="text-lg font-bold text-white">Pointer</h1>
+        <Toast message={toast.message} visible={toast.visible} />
       </header>
 
       {/* Scrollable player list */}
@@ -82,9 +83,7 @@ export function GameScreen() {
       </main>
 
       {/* Bottom action bar */}
-      <div className="relative shrink-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
-        <Toast message={toast.message} visible={toast.visible} />
-
+      <div className="shrink-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
         {/* Secondary row: Undo + History */}
         <div className="mb-3 flex gap-2">
           <button
