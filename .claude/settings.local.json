@@ -1,8 +1,11 @@
 {
-  "outputStyle": "Explanatory",
   "permissions": {
     "allow": [
       "Bash(npx tsc -b 2>&1 && npm run lint 2>&1)"
     ]
+  },
+  "outputStyle": "Explanatory",
+  "skillOverrides": {
+    "openspec": "name-only"
   }
 }
