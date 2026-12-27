@@ -80,6 +80,39 @@ describe('GameScreen', () => {
     });
   });
 
+  describe('after the score sheet closes', () => {
+    const card = (name: string) => screen.getByRole('button', { name: `Enter score for ${name}` });
+
+    async function typeNegativeFive() {
+      await userEvent.click(card('Alice'));
+      await userEvent.click(screen.getByRole('button', { name: '5' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Toggle sign' }));
+    }
+
+    const closings: [string, () => Promise<void>][] = [
+      ['Done', () => userEvent.click(screen.getByRole('button', { name: 'Done' }))],
+      ['Cancel', () => userEvent.click(screen.getByRole('button', { name: 'Cancel' }))],
+      ['Escape', () => userEvent.keyboard('{Escape}')],
+    ];
+
+    it.each(closings)('returns focus to the player card (%s)', async (_, close) => {
+      setup();
+      await typeNegativeFive();
+      await close();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(card('Alice')).toHaveFocus();
+    });
+
+    it.each(closings)('starts empty and positive for the next player (%s)', async (_, close) => {
+      setup();
+      await typeNegativeFive();
+      await close();
+      await userEvent.click(card('Bob'));
+      await userEvent.click(screen.getByRole('button', { name: '7' }));
+      expect(screen.getByText('+7')).toBeInTheDocument();
+    });
+  });
+
   describe('undo', () => {
     it('Undo button is disabled when no scores have been entered', () => {
       setup();

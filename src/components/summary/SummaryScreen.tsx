@@ -26,7 +26,9 @@ export function SummaryScreen() {
               {/* Rank */}
               <span
                 className={`w-8 text-center text-lg font-bold ${
-                  isWinner ? 'text-amber-500' : 'text-zinc-400 dark:text-zinc-500'
+                  isWinner
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-zinc-600 dark:text-zinc-400'
                 }`}
               >
                 {index + 1}
@@ -40,7 +42,7 @@ export function SummaryScreen() {
               >
                 {player.name}
                 {isWinner && (
-                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-amber-500">
+                  <span className="ml-2 text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">
                     Winner
                   </span>
                 )}

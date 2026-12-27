@@ -151,6 +151,20 @@ describe('ScoreInputSheet', () => {
     });
   });
 
+  it('is empty and positive when reopened', async () => {
+    const props = { playerName: 'Alice', onSubmit: jest.fn(), onCancel: jest.fn() };
+    const { rerender } = render(<ScoreInputSheet open {...props} />);
+    await userEvent.click(screen.getByRole('button', { name: '5' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Toggle sign' }));
+    expect(screen.getByText('−5')).toBeInTheDocument();
+
+    rerender(<ScoreInputSheet open={false} {...props} />);
+    rerender(<ScoreInputSheet open {...props} />);
+    expect(screen.queryByText('−5')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '7' }));
+    expect(screen.getByText('+7')).toBeInTheDocument();
+  });
+
   describe('onCancel', () => {
     it('calls onCancel when Cancel is clicked', async () => {
       const { onCancel } = setup();

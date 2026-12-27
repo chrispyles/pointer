@@ -94,7 +94,7 @@ export function HistorySheet({ open, players, history, onClose }: HistorySheetPr
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-10 min-w-10 items-center justify-center rounded-xl text-zinc-400 active:text-white"
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-xl text-zinc-400 active:text-white"
             aria-label="Close history"
           >
             ✕
@@ -104,7 +104,7 @@ export function HistorySheet({ open, players, history, onClose }: HistorySheetPr
         {/* Entry list */}
         <div className="max-h-72 overflow-y-auto px-5 pb-6">
           {history.length === 0 ? (
-            <p className="py-6 text-center text-sm text-zinc-500">No scores recorded yet.</p>
+            <p className="py-6 text-center text-sm text-zinc-400">No scores recorded yet.</p>
           ) : (
             <div className="flex flex-col gap-0.5" role="list" aria-label="Score history">
               {reversedHistory.map((entry, i) => {

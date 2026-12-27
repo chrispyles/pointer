@@ -115,4 +115,5 @@ After completing each item in a milestone todo list, create a git commit for tha
 - No router — screen navigation is pure state (`phase` field in reducer)
 - Score entry uses a signed delta numpad sheet; keyboard is only acceptable for player name input
 - `localStorage` is the only persistence layer; no sync or accounts in v1
-- Jest + Babel chosen over Vitest because the esbuild native binary (required by Vite/Vitest) is incompatible with this ARM64 sandbox environment
+- Jest + Babel is the test stack; keep it rather than switching to Vitest
+- `node_modules` is shared between macOS and the Linux sandbox and holds native packages for both. Running `npm ci` on one side can remove the other's. If Vite or esbuild crashes with a segmentation fault or illegal instruction, compare the native packages with a clean install elsewhere; the ARM64 sandbox itself is supported

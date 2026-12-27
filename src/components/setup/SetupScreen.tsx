@@ -55,7 +55,7 @@ export function SetupScreen() {
           }}
           onKeyDown={handleKeyDown}
           placeholder="Player name"
-          className="min-h-12 flex-1 rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500"
+          className="min-h-12 flex-1 rounded-xl border border-zinc-300 bg-white px-4 text-base text-zinc-900 placeholder:text-zinc-500 focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-400"
           aria-label="Player name"
           maxLength={40}
         />
@@ -67,7 +67,7 @@ export function SetupScreen() {
           Add
         </button>
       </div>
-      {addError && <p className="mt-1 text-sm text-red-500">{addError}</p>}
+      {addError && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{addError}</p>}
 
       {/* Player list */}
       {state.players.length > 0 && (
@@ -81,7 +81,7 @@ export function SetupScreen() {
               <button
                 type="button"
                 onClick={() => dispatch({ type: 'REMOVE_PLAYER', payload: { id: player.id } })}
-                className="flex min-h-12 min-w-12 items-center justify-center text-xl text-zinc-400 active:text-red-500"
+                className="flex min-h-12 min-w-12 items-center justify-center text-xl text-zinc-600 active:text-red-600 dark:text-zinc-400 dark:active:text-red-400"
                 aria-label={`Remove ${player.name}`}
               >
                 ×
@@ -94,7 +94,7 @@ export function SetupScreen() {
       {/* Start Game */}
       <div className="mt-auto pt-8">
         {!canStart && (
-          <p className="mb-2 text-center text-sm text-zinc-400 dark:text-zinc-500">
+          <p className="mb-2 text-center text-sm text-zinc-600 dark:text-zinc-400">
             Add at least 2 players to start
           </p>
         )}

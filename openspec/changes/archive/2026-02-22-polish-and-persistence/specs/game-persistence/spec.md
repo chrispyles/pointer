@@ -1,0 +1,36 @@
+# Spec Delta
+
+## Purpose
+
+Keeps a game safe on the device when the page is refreshed or the browser closes the tab.
+
+## ADDED Requirements
+
+### Requirement: Save the game automatically
+The system SHALL save players, scores, history and the current screen on the device after every change, without user action.
+
+#### Scenario: Refresh during a game
+- **WHEN** the page is refreshed during a game and the user chooses to resume
+- **THEN** the same players, scores and history are shown
+
+### Requirement: Offer to resume a saved game
+The system SHALL ask whether to resume or start fresh when it loads with a saved game that is in progress or on the summary screen. The prompt SHALL state the number of players.
+
+#### Scenario: Resume
+- **WHEN** the user chooses Resume
+- **THEN** the saved game continues where it left off
+
+#### Scenario: Start fresh
+- **WHEN** the user chooses Start fresh
+- **THEN** the saved game is cleared and an empty setup screen opens
+
+#### Scenario: No game started
+- **WHEN** the app loads and no game had been started
+- **THEN** the setup screen opens without a prompt
+
+### Requirement: Recover from unreadable saved data
+The system SHALL open an empty setup screen when the saved data cannot be read.
+
+#### Scenario: Corrupted data
+- **WHEN** the saved data is not valid
+- **THEN** the setup screen opens with no players and no error

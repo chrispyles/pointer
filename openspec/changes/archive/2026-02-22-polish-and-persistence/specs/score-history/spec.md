@@ -1,0 +1,43 @@
+# Spec Delta
+
+## Purpose
+
+Lets players review every score change in the current game and reverse mistakes.
+
+## ADDED Requirements
+
+### Requirement: Undo the latest score change
+The system SHALL let the user reverse the most recent score change, and repeat this back to the start of the game. Undo SHALL be disabled when there is nothing to reverse.
+
+#### Scenario: Undo one change
+- **WHEN** Alice's last change was +13 and the user taps Undo
+- **THEN** Alice's total falls by 13 and the change leaves the history
+
+#### Scenario: Nothing to undo
+- **WHEN** no scores have been entered
+- **THEN** Undo is disabled
+
+### Requirement: Confirm what was undone
+The system SHALL show a message for about 2 seconds after an undo, naming the player and the reversed score.
+
+#### Scenario: Undo message
+- **WHEN** the user undoes +13 for Alice
+- **THEN** "Undone: +13 for Alice" appears and then disappears
+
+### Requirement: Review score history
+The system SHALL provide a history sheet during a game that lists every score change, most recent first. Each entry SHALL show the player, the signed change and that player's total after it.
+
+#### Scenario: View entries
+- **WHEN** Alice scored +13 and then +7, and the user opens History
+- **THEN** the first entry shows Alice, +7 and 20, and the second shows Alice, +13 and 13
+
+#### Scenario: No entries
+- **WHEN** no scores have been entered and the user opens History
+- **THEN** the sheet says no scores have been recorded
+
+### Requirement: Clear history for each game
+The system SHALL start every game with an empty history.
+
+#### Scenario: Play again
+- **WHEN** the user taps Play Again
+- **THEN** the history is empty and Undo is disabled

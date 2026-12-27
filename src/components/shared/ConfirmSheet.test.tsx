@@ -108,6 +108,32 @@ describe('ConfirmSheet', () => {
     });
   });
 
+  describe('onDismiss', () => {
+    it('calls onDismiss instead of onCancel when backdrop is clicked', async () => {
+      const onDismiss = jest.fn();
+      const { onCancel } = setup({ onDismiss });
+      await userEvent.click(document.querySelector('[aria-hidden="true"]')!);
+      expect(onDismiss).toHaveBeenCalledTimes(1);
+      expect(onCancel).not.toHaveBeenCalled();
+    });
+
+    it('calls onDismiss instead of onCancel when Escape is pressed', async () => {
+      const onDismiss = jest.fn();
+      const { onCancel } = setup({ onDismiss });
+      await userEvent.keyboard('{Escape}');
+      expect(onDismiss).toHaveBeenCalledTimes(1);
+      expect(onCancel).not.toHaveBeenCalled();
+    });
+
+    it('still calls onCancel when the cancel button is clicked', async () => {
+      const onDismiss = jest.fn();
+      const { onCancel } = setup({ onDismiss });
+      await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      expect(onCancel).toHaveBeenCalledTimes(1);
+      expect(onDismiss).not.toHaveBeenCalled();
+    });
+  });
+
   describe('focus trap', () => {
     it('wraps Tab from last focusable element to first', async () => {
       setup({ confirmLabel: 'Confirm' });
