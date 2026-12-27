@@ -38,7 +38,7 @@ The screen becomes a `h-dvh` flex column: header, card list, action bar. The lis
 The action bar moves from `fixed` into this column. This removes the bottom padding that had to match the bar's height.
 
 ### A `compact` option on `PlayerCard`
-`GameScreen` passes `compact` in two-column games. Compact cards show only the name and total, with a star before the leader's name and "Leader" as hidden text for screen readers. One component keeps the score animation and tap behaviour shared.
+`GameScreen` passes `compact` in two-column games. Compact cards show only the name and total, with a star before the leader's name. In both versions the button is described as "Leader" through `aria-describedby`, because its `aria-label` replaces its contents for screen readers. One component keeps the score animation and tap behaviour shared.
 
 ### Move the undo message to the header
 Above the action bar, the message would hide the bottom row, possibly including the score that just changed. The header has no controls, so covering the "Pointer" title for 2 seconds costs nothing. The message stays on one line, shortening long names.
