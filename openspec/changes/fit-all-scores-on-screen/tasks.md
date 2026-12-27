@@ -2,7 +2,7 @@
 
 ## 1. Player card
 
-- [ ] 1.1 Add the `compact` option to `PlayerCard`, showing only name and total, with a star and hidden "Leader" text for the leader; verify `PlayerCard` tests cover both versions, with and without the lead
+- [x] 1.1 Add the `compact` option to `PlayerCard`, showing only name and total, with a star and hidden "Leader" text for the leader; verify `PlayerCard` tests cover both versions, with and without the lead
 - [ ] 1.2 Keep names on one line with an ellipsis in both versions; verify in a browser that a 40-character name is shortened and a total of −12345 is not cut off
 
 ## 2. Game screen layout
