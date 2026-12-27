@@ -124,7 +124,7 @@ export function ScoreInputSheet({ open, playerName, onSubmit, onCancel }: ScoreI
               {displayValue}
             </span>
           ) : (
-            <span className="text-6xl font-bold tabular-nums text-zinc-600">0</span>
+            <span className="text-6xl font-bold tabular-nums text-zinc-400">0</span>
           )}
         </div>
 

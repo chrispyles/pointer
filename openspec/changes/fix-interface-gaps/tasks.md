@@ -17,7 +17,7 @@
 
 ## 4. Contrast
 
-- [ ] 4.1 Apply the colours from design.md to the setup, game and summary screens and the score and history sheets; verify by calculating every text and background pair at 4.5:1 or higher
+- [x] 4.1 Apply the colours from design.md to the setup, game and summary screens and the score and history sheets; verify by calculating every text and background pair at 4.5:1 or higher
 
 ## 5. Integration
 

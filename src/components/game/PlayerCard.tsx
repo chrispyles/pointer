@@ -39,7 +39,7 @@ export function PlayerCard({ player, score, isLeader, onScoreInput }: PlayerCard
         className="flex flex-1 flex-col items-center gap-1 px-4 py-5 active:opacity-70"
         aria-label={`Enter score for ${player.name}`}
       >
-        <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{player.name}</span>
+        <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">{player.name}</span>
         <span
           ref={scoreRef}
           className="text-4xl font-bold tabular-nums text-zinc-900 dark:text-white"
@@ -47,11 +47,11 @@ export function PlayerCard({ player, score, isLeader, onScoreInput }: PlayerCard
           {score}
         </span>
         {isLeader ? (
-          <span className="text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
+          <span className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
             Leader
           </span>
         ) : (
-          <span className="text-xs text-zinc-400 dark:text-zinc-500" aria-hidden="true">
+          <span className="text-xs text-zinc-600 dark:text-zinc-400" aria-hidden="true">
             tap to score
           </span>
         )}
