@@ -21,11 +21,15 @@ Every interactive element SHALL have a touch target of at least 48×48px.
 - **THEN** its tappable area is at least 48px wide and 48px high
 
 ### Requirement: Keep text readable
-All text SHALL have a contrast ratio of at least 4.5:1 against its background, in both light and dark mode.
+All text SHALL have a contrast ratio of at least 4.5:1 against its background, in both light and dark mode. Text in disabled controls is exempt.
 
 #### Scenario: Secondary text
-- **WHEN** hints, badges or labels are shown in either colour scheme
+- **WHEN** hints, badges, placeholders or labels are shown in either colour scheme
 - **THEN** their contrast ratio is at least 4.5:1
+
+#### Scenario: Disabled control
+- **WHEN** a control is disabled
+- **THEN** its text can be dimmed below 4.5:1
 
 ### Requirement: Support dark mode
 The system SHALL follow the device's colour scheme preference on the setup and summary screens. The game screen background SHALL always be dark.
@@ -39,15 +43,19 @@ The system SHALL follow the device's colour scheme preference on the setup and s
 - **THEN** the game screen background is still dark
 
 ### Requirement: Dismiss bottom sheets easily
-Overlays SHALL appear as bottom sheets over a dimmed backdrop. Tapping the backdrop or pressing Escape SHALL have the same effect as the sheet's cancel or close button.
+Overlays SHALL appear as bottom sheets over a dimmed backdrop. Tapping the backdrop or pressing Escape SHALL close the sheet and SHALL NOT delete data. Unless its cancel or close button deletes data, the effect SHALL be the same as that button.
 
 #### Scenario: Tap the backdrop
-- **WHEN** a sheet is open and the user taps the backdrop
+- **WHEN** a sheet whose cancel or close button deletes nothing is open and the user taps the backdrop
 - **THEN** the sheet closes as if it had been cancelled
 
 #### Scenario: Press Escape
-- **WHEN** a sheet is open and the user presses Escape
+- **WHEN** a sheet whose cancel or close button deletes nothing is open and the user presses Escape
 - **THEN** the sheet closes as if it had been cancelled
+
+#### Scenario: Cancel button deletes data
+- **WHEN** a sheet's cancel button would delete data and the user taps the backdrop or presses Escape
+- **THEN** the sheet closes and no data is deleted
 
 ### Requirement: Manage focus in bottom sheets
 An open sheet SHALL keep keyboard focus inside it, and closing the sheet SHALL return focus to the control that opened it.
