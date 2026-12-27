@@ -53,13 +53,13 @@ export function GameScreen() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-zinc-950">
-      <header className="px-4 py-4">
+    <div className="flex h-dvh flex-col bg-zinc-950">
+      <header className="shrink-0 px-4 py-2">
         <h1 className="text-lg font-bold text-white">Pointer</h1>
       </header>
 
       {/* Scrollable player list */}
-      <main className="flex-1 overflow-y-auto px-4 pb-40">
+      <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-1 pb-3">
         <div className="flex flex-col gap-3">
           {state.players.map((player) => (
             <PlayerCard
@@ -73,8 +73,8 @@ export function GameScreen() {
         </div>
       </main>
 
-      {/* Fixed bottom action bar */}
-      <div className="fixed bottom-0 left-0 right-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
+      {/* Bottom action bar */}
+      <div className="relative shrink-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
         <Toast message={toast.message} visible={toast.visible} />
 
         {/* Secondary row: Undo + History */}

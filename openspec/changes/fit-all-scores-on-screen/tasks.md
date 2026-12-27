@@ -7,7 +7,7 @@
 
 ## 2. Game screen layout
 
-- [ ] 2.1 Change `GameScreen` to a full-height column with the action bar in normal flow and the card list scrolling between; verify existing `GameScreen` tests pass
+- [x] 2.1 Change `GameScreen` to a full-height column with the action bar in normal flow and the card list scrolling between; verify existing `GameScreen` tests pass
 - [ ] 2.2 Show one column for 2–4 players and two compact columns for 5–10; verify `GameScreen` tests show the "tap to score" hint with 4 players and not with 5, with cards in the order added
 - [ ] 2.3 Move the undo message into the header on one line; verify existing undo and `Toast` tests pass
 
