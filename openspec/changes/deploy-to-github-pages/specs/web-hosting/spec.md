@@ -33,8 +33,8 @@ The system SHALL publish a version only from the `main` branch, and only after i
 - **THEN** its checks run and nothing is published
 
 ### Requirement: Update players without losing games
-The system SHALL load the newest version within two openings of the app while online, and SHALL keep any saved game.
+After a new version is published, the system SHALL download it the next time the app is open online for at least 10 seconds, and SHALL run it from the following opening. Any saved game SHALL be kept.
 
 #### Scenario: New version during a saved game
-- **WHEN** a new version is published and a player with a saved game opens the app online, closes it and opens it again
+- **WHEN** a new version is published and a player with a saved game opens the app online for at least 10 seconds, closes it and opens it again
 - **THEN** the new version is running and the saved game can be resumed

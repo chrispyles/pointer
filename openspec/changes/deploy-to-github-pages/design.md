@@ -37,6 +37,7 @@ All 49 commits on GitHub, including those from past pull requests, were scanned 
 
 ## Risks / Trade-offs
 
+- [The browser checks for a new version a few seconds after loading, so a very short visit does not fetch it] → Accepted: the next longer visit does, and asking players to reload mid-game would be worse.
 - [Going public cannot be fully undone, because others can copy the code] → Scan again just before the switch, and make it only with the owner's explicit confirmation.
 - [Past workflow logs become public] → Check them for sensitive output before the switch.
 - [Strangers could mention `@claude` in issues] → The Claude action only responds to people with write access by default; keep that default.

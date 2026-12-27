@@ -2,9 +2,9 @@
 
 ## 1. Build for the subfolder
 
-- [ ] 1.1 Set the base path to `/pointer/` and remove the fixed manifest `start_url` and `scope`; verify the built manifest has both as `/pointer/` and that no asset address starts at the site root
-- [ ] 1.2 Verify in Chromium that the build served at `/pointer/` loads without missing files, can be installed, and plays a full game offline
-- [ ] 1.3 Verify in Chromium that after a second build replaces the first, the new version runs by the second opening and a saved game can be resumed
+- [x] 1.1 Set the base path to `/pointer/` and remove the fixed manifest `start_url` and `scope`; verify the built manifest has both as `/pointer/` and that no asset address starts at the site root
+- [x] 1.2 Verify in Chromium that the build served at `/pointer/` loads without missing files, can be installed, and plays a full game offline
+- [x] 1.3 Verify in Chromium that after a second build replaces the first, the new version runs by the second opening and a saved game can be resumed
 
 ## 2. Publishing
 
