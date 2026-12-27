@@ -6,6 +6,18 @@ const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabi
 export function ScoreInputSheet({ open, playerName, onSubmit, onCancel }: ScoreInputProps) {
   const [digits, setDigits] = useState('');
   const [positive, setPositive] = useState(true);
+  const [wasOpen, setWasOpen] = useState(open);
+
+  // Start empty on every open. Resetting here rather than with a `key` keeps the
+  // component mounted, so it can return focus to the player card on close.
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setDigits('');
+      setPositive(true);
+    }
+  }
+
   const sheetRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<Element | null>(null);
 

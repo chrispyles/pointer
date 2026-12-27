@@ -119,7 +119,6 @@ export function GameScreen() {
       />
 
       <ScoreInputSheet
-        key={activePlayerId ?? 'closed'}
         open={activePlayerId !== null}
         playerName={activePlayer?.name ?? ''}
         onSubmit={handleScoreSubmit}

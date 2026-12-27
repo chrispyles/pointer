@@ -12,8 +12,8 @@
 
 ## 3. Focus after scoring
 
-- [ ] 3.1 Reset `ScoreInputSheet` when it opens and remove the `key` in `GameScreen`; verify tests show it reopens empty and positive after both submit and cancel
-- [ ] 3.2 Verify a `GameScreen` test shows focus returning to the player card after Done, Cancel and Escape
+- [x] 3.1 Reset `ScoreInputSheet` when it opens and remove the `key` in `GameScreen`; verify tests show it reopens empty and positive after both submit and cancel
+- [x] 3.2 Verify a `GameScreen` test shows focus returning to the player card after Done, Cancel and Escape
 
 ## 4. Contrast
 
