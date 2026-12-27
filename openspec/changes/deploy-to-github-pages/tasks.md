@@ -15,9 +15,9 @@
 ## 3. Go live
 
 - [x] 3.1 Repeat the secret scan on everything GitHub holds, including workflow logs; verify nothing sensitive is found
-- [ ] 3.2 Make the repository public, after the owner confirms; verify GitHub reports it as public
-- [ ] 3.3 Enable Pages with GitHub Actions as the source; verify GitHub reports the expected address
-- [ ] 3.4 Merge, then verify the `deploy` job passes and `https://chrispyles.io/pointer/` loads and plays a game offline in Chromium
+- [x] 3.2 Make the repository public, after the owner confirms; verify GitHub reports it as public
+- [x] 3.3 Enable Pages with GitHub Actions as the source; verify GitHub reports the expected address
+- [x] 3.4 Merge, then verify the `deploy` job passes and `https://chrispyles.io/pointer/` loads and plays a game offline in Chromium
 
 ## Workflow follow-up
 
