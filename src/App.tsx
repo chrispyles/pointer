@@ -37,6 +37,7 @@ function App() {
         cancelLabel="Start fresh"
         onConfirm={handleResume}
         onCancel={handleDiscard}
+        onDismiss={handleResume}
       />
     </>
   );
