@@ -21,5 +21,5 @@
 
 ## 5. Integration
 
-- [ ] 5.1 Verify `npm run test:run`, `npm run lint` and `npx tsc -b` all pass
-- [ ] 5.2 Check in a browser at 375px, in light and dark mode, that the undo message clears the buttons, the last card can be scrolled fully into view, and text is readable
+- [x] 5.1 Verify `npm run test:run`, `npm run lint` and `npx tsc -b` all pass
+- [x] 5.2 Check in a browser at 375px, in light and dark mode, that the undo message clears the buttons, the last card can be scrolled fully into view, and text is readable
