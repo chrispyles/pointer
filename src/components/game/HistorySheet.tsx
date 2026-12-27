@@ -94,7 +94,7 @@ export function HistorySheet({ open, players, history, onClose }: HistorySheetPr
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-10 min-w-10 items-center justify-center rounded-xl text-zinc-400 active:text-white"
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-xl text-zinc-400 active:text-white"
             aria-label="Close history"
           >
             ✕

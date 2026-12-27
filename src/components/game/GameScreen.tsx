@@ -59,7 +59,7 @@ export function GameScreen() {
       </header>
 
       {/* Scrollable player list */}
-      <main className="flex-1 overflow-y-auto px-4 pb-32">
+      <main className="flex-1 overflow-y-auto px-4 pb-40">
         <div className="flex flex-col gap-3">
           {state.players.map((player) => (
             <PlayerCard
@@ -83,7 +83,7 @@ export function GameScreen() {
             type="button"
             onClick={handleUndo}
             disabled={!canUndo}
-            className="min-h-10 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
             aria-label="Undo last score"
           >
             Undo ↩
@@ -91,7 +91,7 @@ export function GameScreen() {
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="min-h-10 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
             aria-label="View score history"
           >
             History ≡
