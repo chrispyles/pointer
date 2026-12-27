@@ -7,7 +7,7 @@ context: |
   - Keep the bundle small: no UI component library, router, external state library or web fonts
   - Scores are entered by touch; the device keyboard is only for player names
   - Every new source file needs a colocated test file
-  - The esbuild binary does not run in the ARM64 sandbox, so builds and browser checks happen elsewhere
+  - node_modules is shared between macOS and the Linux sandbox, so do not run npm ci in the project folder
   Out of scope for v1: multi-device sync, user accounts, game templates or rule sets, networked play
 
 # Project context (optional)
