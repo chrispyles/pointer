@@ -7,7 +7,7 @@
 
 ## 2. Undo message and button sizes
 
-- [ ] 2.1 Render `Toast` inside the action bar, positioned above its top edge; verify the existing undo and `Toast` tests pass
+- [x] 2.1 Render `Toast` inside the action bar, positioned above its top edge; verify the existing undo and `Toast` tests pass
 - [ ] 2.2 Raise Undo, History and the close-history button to at least 48×48px and increase the player list's bottom padding to 160px; verify no `min-h-10` remains in `src/`
 
 ## 3. Focus after scoring

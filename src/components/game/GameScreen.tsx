@@ -73,11 +73,10 @@ export function GameScreen() {
         </div>
       </main>
 
-      {/* Toast */}
-      <Toast message={toast.message} visible={toast.visible} />
-
       {/* Fixed bottom action bar */}
       <div className="fixed bottom-0 left-0 right-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
+        <Toast message={toast.message} visible={toast.visible} />
+
         {/* Secondary row: Undo + History */}
         <div className="mb-3 flex gap-2">
           <button
