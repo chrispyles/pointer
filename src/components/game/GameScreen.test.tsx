@@ -35,6 +35,38 @@ describe('GameScreen', () => {
     });
   });
 
+  describe('layout by player count', () => {
+    function setupPlayers(names: string[]) {
+      renderWithGame(
+        <GameScreen />,
+        buildState(...names.map((name) => ({ type: 'ADD_PLAYER' as const, payload: { name } })), {
+          type: 'START_GAME',
+        })
+      );
+    }
+
+    it('uses full cards with a hint for 4 players', () => {
+      setupPlayers(['A', 'B', 'C', 'D']);
+      expect(screen.getAllByText('tap to score')).toHaveLength(3);
+      expect(screen.getByText('Leader')).toBeInTheDocument();
+    });
+
+    it('uses compact cards for 5 players', () => {
+      setupPlayers(['A', 'B', 'C', 'D', 'E']);
+      expect(screen.queryByText('tap to score')).not.toBeInTheDocument();
+      expect(screen.getByText('★')).toBeInTheDocument();
+    });
+
+    it('shows all 10 players in the order they were added', () => {
+      const names = ['Jo', 'Al', 'Cy', 'Di', 'Ed', 'Bo', 'Gus', 'Hal', 'Ivy', 'Fay'];
+      setupPlayers(names);
+      const cards = screen.getAllByRole('button', { name: /^Enter score for/ });
+      expect(cards.map((card) => card.getAttribute('aria-label'))).toEqual(
+        names.map((name) => `Enter score for ${name}`)
+      );
+    });
+  });
+
   describe('score input flow', () => {
     it('opens the score input sheet when a player card is tapped', async () => {
       setup();

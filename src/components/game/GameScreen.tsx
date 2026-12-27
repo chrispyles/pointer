@@ -6,6 +6,9 @@ import { ScoreInputSheet } from '../shared/ScoreInputSheet';
 import { HistorySheet } from './HistorySheet';
 import { Toast } from '../shared/Toast';
 
+/** Above this many players, cards go in two columns so every score fits on screen. */
+const MAX_SINGLE_COLUMN_PLAYERS = 4;
+
 export function GameScreen() {
   const { state, dispatch } = useGame();
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -23,6 +26,8 @@ export function GameScreen() {
     if (best === null) return player.id;
     return state.scores[player.id] > state.scores[best] ? player.id : best;
   }, null);
+
+  const twoColumns = state.players.length > MAX_SINGLE_COLUMN_PLAYERS;
 
   const canUndo = state.history.length > 0;
 
@@ -60,13 +65,16 @@ export function GameScreen() {
 
       {/* Scrollable player list */}
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-1 pb-3">
-        <div className="flex flex-col gap-3">
+        <div
+          className={`grid min-h-full auto-rows-fr gap-2 ${twoColumns ? 'grid-cols-2' : 'grid-cols-1'}`}
+        >
           {state.players.map((player) => (
             <PlayerCard
               key={player.id}
               player={player}
               score={state.scores[player.id]}
               isLeader={player.id === leaderId}
+              compact={twoColumns}
               onScoreInput={() => setActivePlayerId(player.id)}
             />
           ))}
