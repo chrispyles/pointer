@@ -11,7 +11,7 @@ export function Toast({ message, visible }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="animate-toast-in absolute inset-x-4 inset-y-0 m-auto h-fit w-fit max-w-full truncate rounded-full bg-zinc-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg"
+      className="animate-toast-in absolute inset-x-4 inset-y-0 m-auto h-fit w-fit max-w-[calc(100%-2rem)] truncate rounded-full bg-zinc-700 px-5 py-2.5 text-sm font-medium text-white shadow-lg"
     >
       {message}
     </div>
