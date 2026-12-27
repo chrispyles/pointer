@@ -32,7 +32,9 @@ npm run format     # Prettier
 npm run format:check  # Check formatting without writing
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, the formatting check, coverage and the build on every pull request.
+CI (`.github/workflows/ci.yml`) runs lint, the formatting check, coverage and the build on every pull request. Pushes to `main` that pass are published to https://chrispyles.io/pointer/.
+
+The app is served from `/pointer/`, set by `base` in `vite.config.ts`, in development too. Do not hardcode addresses that start at the site root; in components, use `import.meta.env.BASE_URL`.
 
 ## Architecture
 

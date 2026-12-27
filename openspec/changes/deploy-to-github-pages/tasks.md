@@ -10,7 +10,7 @@
 
 - [ ] 2.1 Upload the checked build on pushes to `main`, add the `deploy` job, and limit run cancelling to pull requests; verify on the pull request that checks pass and `deploy` is skipped
 - [ ] 2.2 Skip the Claude review for pull requests from forks; verify it still runs on this pull request
-- [ ] 2.3 Add the address and publishing steps to `README.md`, and the base path to `CLAUDE.md`; verify the documented local address loads
+- [x] 2.3 Add the address and publishing steps to `README.md`, and the base path to `CLAUDE.md`; verify the documented local address loads
 
 ## 3. Go live
 
