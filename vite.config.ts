@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves the app from this subfolder. The manifest's start_url and scope follow it.
+  base: '/pointer/',
   plugins: [
     react(),
     tailwindcss(),
@@ -18,8 +20,6 @@ export default defineConfig({
         theme_color: '#09090b',
         background_color: '#09090b',
         display: 'standalone',
-        scope: '/',
-        start_url: '/',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
