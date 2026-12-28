@@ -78,3 +78,10 @@ Bottom sheets SHALL slide up from the bottom of the screen while the backdrop fa
 #### Scenario: Open a sheet
 - **WHEN** any bottom sheet opens
 - **THEN** it slides up into place and the backdrop fades in
+
+### Requirement: Mark the main content
+Every screen SHALL have exactly one main landmark containing its primary content.
+
+#### Scenario: Jump to the content
+- **WHEN** a screen reader user jumps to the main landmark on the setup, game or summary screen
+- **THEN** they reach that screen's primary content
