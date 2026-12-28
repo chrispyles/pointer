@@ -2,7 +2,7 @@
 
 ## 1. Page background
 
-- [ ] 1.1 Declare light and dark support in `index.html` and set the page background in `src/index.css`, dark whenever the game screen is shown; verify in a browser that page and screen backgrounds match on all three screens in both colour schemes
+- [x] 1.1 Declare light and dark support in `index.html` and set the page background in `src/index.css`, dark whenever the game screen is shown; verify in a browser that page and screen backgrounds match on all three screens in both colour schemes
 
 ## 2. Integration
 
