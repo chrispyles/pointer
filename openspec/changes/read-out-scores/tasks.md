@@ -2,7 +2,7 @@
 
 ## 1. Player cards
 
-- [ ] 1.1 Announce the name, total, leader status and action in `PlayerCard`; verify tests cover leader and non-leader cards in both layouts, and that the label updates after a score
+- [x] 1.1 Announce the name, total, leader status and action in `PlayerCard`; verify tests cover leader and non-leader cards in both layouts, and that the label updates after a score
 
 ## 2. Main landmark
 

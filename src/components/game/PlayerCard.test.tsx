@@ -38,9 +38,14 @@ describe('PlayerCard', () => {
     expect(screen.queryByText('tap to score')).not.toBeInTheDocument();
   });
 
-  it('describes the leader to screen readers', () => {
-    setup({ isLeader: true });
-    expect(screen.getByRole('button')).toHaveAccessibleDescription('Leader');
+  it.each([false, true])('announces the name, total and leader (compact: %s)', (compact) => {
+    setup({ compact, score: 13, isLeader: true });
+    expect(screen.getByRole('button')).toHaveAccessibleName('Alice, 13, Leader. Tap to score');
+  });
+
+  it.each([false, true])('announces a player who is not leading (compact: %s)', (compact) => {
+    setup({ compact, score: -5 });
+    expect(screen.getByRole('button')).toHaveAccessibleName('Alice, -5. Tap to score');
   });
 
   describe('compact', () => {
@@ -52,16 +57,15 @@ describe('PlayerCard', () => {
       expect(screen.queryByText('★')).not.toBeInTheDocument();
     });
 
-    it('marks the leader with a star and describes them to screen readers', () => {
+    it('marks the leader with a star', () => {
       setup({ compact: true, isLeader: true });
       expect(screen.getByText('★')).toBeInTheDocument();
-      expect(screen.getByRole('button')).toHaveAccessibleDescription('Leader');
     });
   });
 
   it('calls onScoreInput when the card is tapped', async () => {
     const { onScoreInput } = setup();
-    await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
     expect(onScoreInput).toHaveBeenCalledTimes(1);
   });
 });

@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Announce totals to screen readers
-Each player's card SHALL be announced with the player's full name, their current total, whether they are the leader, and that activating it enters a score.
+Each player's card SHALL be announced with the player's full name, their current total, whether they are the leader, and that activating it enters a score. The announcement SHALL include all text visible on the card, so that voice control can find it.
 
 #### Scenario: Leading player
 - **WHEN** Alice leads with 13 and a screen reader reaches her card
