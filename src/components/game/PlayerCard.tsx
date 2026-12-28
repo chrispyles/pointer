@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Player } from '../../state/types';
 
 interface PlayerCardProps {
@@ -17,7 +17,6 @@ export function PlayerCard({
   compact = false,
   onScoreInput,
 }: PlayerCardProps) {
-  const leaderId = useId();
   const prevScore = useRef(score);
   const scoreRef = useRef<HTMLSpanElement>(null);
 
@@ -41,25 +40,22 @@ export function PlayerCard({
           : 'bg-zinc-100 dark:bg-zinc-800'
       }`}
     >
-      {/* Tappable score area */}
+      {/* Tappable score area. The label must include all visible text, and the {' '}s keep that
+          text from running together, so that voice control can match it. */}
       <button
         type="button"
         onClick={onScoreInput}
         className="flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center px-2 py-1 active:opacity-70"
-        aria-label={`Enter score for ${player.name}`}
-        aria-describedby={isLeader ? leaderId : undefined}
+        aria-label={`${player.name}, ${score}${isLeader ? ', Leader' : ''}. Tap to score`}
       >
         <span className="flex max-w-full gap-1 text-sm font-medium text-zinc-600 dark:text-zinc-400">
           {compact && isLeader && (
-            <span className="text-amber-700 dark:text-amber-400">
-              <span aria-hidden="true">★</span>
-              <span id={leaderId} className="sr-only">
-                Leader
-              </span>
+            <span className="text-amber-700 dark:text-amber-400" aria-hidden="true">
+              ★
             </span>
           )}
           <span className="truncate">{player.name}</span>
-        </span>
+        </span>{' '}
         <span
           ref={scoreRef}
           className={`font-bold tabular-nums text-zinc-900 dark:text-white ${
@@ -67,12 +63,9 @@ export function PlayerCard({
           }`}
         >
           {score}
-        </span>
+        </span>{' '}
         {!compact && isLeader && (
-          <span
-            id={leaderId}
-            className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400"
-          >
+          <span className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
             Leader
           </span>
         )}

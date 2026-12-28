@@ -60,9 +60,9 @@ describe('GameScreen', () => {
     it('shows all 10 players in the order they were added', () => {
       const names = ['Jo', 'Al', 'Cy', 'Di', 'Ed', 'Bo', 'Gus', 'Hal', 'Ivy', 'Fay'];
       setupPlayers(names);
-      const cards = screen.getAllByRole('button', { name: /^Enter score for/ });
+      const cards = screen.getAllByRole('button', { name: /Tap to score$/ });
       expect(cards.map((card) => card.getAttribute('aria-label'))).toEqual(
-        names.map((name) => `Enter score for ${name}`)
+        names.map((name, i) => `${name}, 0${i === 0 ? ', Leader' : ''}. Tap to score`)
       );
     });
   });
@@ -70,14 +70,14 @@ describe('GameScreen', () => {
   describe('score input flow', () => {
     it('opens the score input sheet when a player card is tapped', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(screen.getByText(/Enter score for Alice/i)).toBeInTheDocument();
     });
 
     it('updates the score after submitting a positive delta', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       await userEvent.click(screen.getByRole('button', { name: '1' }));
       await userEvent.click(screen.getByRole('button', { name: '3' }));
       await userEvent.click(screen.getByRole('button', { name: 'Done' }));
@@ -88,7 +88,7 @@ describe('GameScreen', () => {
 
     it('closes the sheet after submitting a score', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       await userEvent.click(screen.getByRole('button', { name: '5' }));
       await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() => {
@@ -98,7 +98,7 @@ describe('GameScreen', () => {
 
     it('does not update the score after cancelling', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       await userEvent.click(screen.getByRole('button', { name: '9' }));
       await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
       const zeros = screen.getAllByText('0');
@@ -107,13 +107,13 @@ describe('GameScreen', () => {
 
     it('shows the correct player name in the sheet', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Bob/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Bob,/ }));
       expect(screen.getByText(/Enter score for Bob/i)).toBeInTheDocument();
     });
   });
 
   describe('after the score sheet closes', () => {
-    const card = (name: string) => screen.getByRole('button', { name: `Enter score for ${name}` });
+    const card = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name},`) });
 
     async function typeNegativeFive() {
       await userEvent.click(card('Alice'));
@@ -135,6 +135,14 @@ describe('GameScreen', () => {
       expect(card('Alice')).toHaveFocus();
     });
 
+    it('announces the new total and leader', async () => {
+      setup();
+      await typeNegativeFive();
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+      expect(card('Alice')).toHaveAccessibleName('Alice, -5. Tap to score');
+      expect(card('Bob')).toHaveAccessibleName('Bob, 0, Leader. Tap to score');
+    });
+
     it.each(closings)('starts empty and positive for the next player (%s)', async (_, close) => {
       setup();
       await typeNegativeFive();
@@ -153,7 +161,7 @@ describe('GameScreen', () => {
 
     it('Undo button is enabled after a score is submitted', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       await userEvent.click(screen.getByRole('button', { name: '5' }));
       await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() => {
@@ -163,7 +171,7 @@ describe('GameScreen', () => {
 
     it('reverts the score when Undo is clicked', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       await userEvent.click(screen.getByRole('button', { name: '5' }));
       await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() => expect(screen.getByText('5')).toBeInTheDocument());
@@ -176,7 +184,7 @@ describe('GameScreen', () => {
 
     it('shows a toast message after undoing', async () => {
       setup();
-      await userEvent.click(screen.getByRole('button', { name: /Enter score for Alice/i }));
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
       await userEvent.click(screen.getByRole('button', { name: '5' }));
       await userEvent.click(screen.getByRole('button', { name: 'Done' }));
       await waitFor(() =>

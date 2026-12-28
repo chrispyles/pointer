@@ -30,6 +30,11 @@ function setup() {
 
 describe('SummaryScreen', () => {
   describe('rendering', () => {
+    it('has one main landmark', () => {
+      setup();
+      expect(screen.getAllByRole('main')).toHaveLength(1);
+    });
+
     it('renders the "Game Over" heading', () => {
       setup();
       expect(screen.getByRole('heading', { name: /Game Over/i })).toBeInTheDocument();

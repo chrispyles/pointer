@@ -18,7 +18,9 @@ function savedGame() {
 
 async function expectGameResumed() {
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  expect(screen.getByRole('button', { name: 'Enter score for Alice' })).toHaveTextContent('13');
+  expect(
+    screen.getByRole('button', { name: 'Alice, 13, Leader. Tap to score' })
+  ).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Undo last score' })).toBeEnabled();
 }
 
