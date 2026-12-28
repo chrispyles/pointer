@@ -58,7 +58,7 @@ export function GameScreen() {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-zinc-950">
+    <div data-screen="game" className="flex h-dvh flex-col bg-zinc-950">
       <header className="relative shrink-0 px-4 py-2">
         <h1 className="text-lg font-bold text-white">Pointer</h1>
         <Toast message={toast.message} visible={toast.visible} />

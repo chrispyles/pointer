@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* ── Page background ────────────────────────────────────────────────────── */
+/* iOS colours the status bar of a home-screen app from the page background,
+   so it has to match the current screen. The game screen is always dark. */
+html {
+  background-color: var(--color-white);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    background-color: var(--color-zinc-950);
+  }
+}
+
+html:has([data-screen="game"]) {
+  background-color: var(--color-zinc-950);
+}
+
 /* ── Sheet entrance ─────────────────────────────────────────────────────── */
 @keyframes slide-up {
   from { transform: translateY(100%); }
