@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#4f46e5"/>
-  <text
-    x="256"
-    y="360"
-    font-family="system-ui, -apple-system, sans-serif"
-    font-size="320"
-    font-weight="700"
-    fill="white"
-    text-anchor="middle"
-  >P</text>
+  <rect width="512" height="512" rx="112" fill="#4f39f6"/>
+  <g stroke-linecap="round" fill="none">
+    <path stroke="#fff" stroke-width="46" d="M136 142V370M216 142V370M296 142V370M376 142V370"/>
+    <path stroke="#ffc52e" stroke-width="48" d="M92 330L420 182"/>
+  </g>
 </svg>
