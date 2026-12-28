@@ -62,6 +62,13 @@ Tapping a player card opens a bottom sheet (`ScoreInputSheet`) with a 3×4 numpa
 - Destructive actions (End Game) require a confirmation bottom sheet before execution
 - `ScoreInputSheet` always renders dark (`bg-zinc-900`) as it appears over the game screen
 
+### Icons
+
+- When `public/icon.svg` or `public/apple-touch-icon.png` changes, bump `?v=` on both icon links in `index.html` and update the version and hashes in `src/test/icons.test.ts`. The test fails if an icon changes without this
+- Never update the hashes alone to make the test pass; the version must go up too
+- `public/icon.svg` is the source design. Regenerate every PNG from it. The apple touch icon is 180×180 with square corners and no transparency
+- iOS copies the icon when the app is added to the home screen, so users may still need to remove and re-add it
+
 ### Styling
 
 - System font stack only — no web fonts
