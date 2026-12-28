@@ -10,5 +10,5 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Verify tests, lint, formatting, type check and build all pass
-- [ ] 3.2 Verify in a browser that the accessibility checker finds no problems on any screen or sheet, in light and dark mode, including a 10-player game, and that nothing changed visually
+- [x] 3.1 Verify tests, lint, formatting, type check and build all pass
+- [x] 3.2 Verify in a browser that the accessibility checker finds no problems on any screen or sheet, in light and dark mode, including a 10-player game, and that nothing changed visually
