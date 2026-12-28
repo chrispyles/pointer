@@ -12,7 +12,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'pwa-*.png', 'maskable-icon-512x512.png'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-*.png', 'maskable-icon-512x512.png'],
       manifest: {
         name: 'Pointer',
         short_name: 'Pointer',
