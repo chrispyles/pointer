@@ -41,7 +41,7 @@ export function SetupScreen() {
   const canStart = state.players.length >= 2;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">
+    <main className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">
       <h1 className="mb-6 text-2xl font-bold text-zinc-900 dark:text-white">New Game</h1>
 
       {/* Player name input */}
@@ -108,6 +108,6 @@ export function SetupScreen() {
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

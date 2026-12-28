@@ -6,7 +6,7 @@
 
 ## 2. Main landmark
 
-- [ ] 2.1 Use a main landmark on the setup and summary screens; verify a test on each finds exactly one
+- [x] 2.1 Use a main landmark on the setup and summary screens; verify a test on each finds exactly one
 
 ## 3. Integration
 

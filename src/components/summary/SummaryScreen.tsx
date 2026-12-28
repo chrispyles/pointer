@@ -6,7 +6,7 @@ export function SummaryScreen() {
   const ranked = [...state.players].sort((a, b) => state.scores[b.id] - state.scores[a.id]);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">
+    <main className="flex min-h-dvh flex-col bg-white px-4 py-6 dark:bg-zinc-950">
       <h1 className="mb-2 text-2xl font-bold text-zinc-900 dark:text-white">Game Over</h1>
       <p className="mb-6 text-sm text-zinc-500 dark:text-zinc-400">Final scores</p>
 
@@ -78,6 +78,6 @@ export function SummaryScreen() {
           New Game
         </button>
       </div>
-    </div>
+    </main>
   );
 }

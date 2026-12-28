@@ -16,6 +16,11 @@ async function addPlayer(name: string) {
 
 describe('SetupScreen', () => {
   describe('rendering', () => {
+    it('has one main landmark', () => {
+      setup();
+      expect(screen.getAllByRole('main')).toHaveLength(1);
+    });
+
     it('renders the "New Game" heading', () => {
       setup();
       expect(screen.getByRole('heading', { name: 'New Game' })).toBeInTheDocument();
