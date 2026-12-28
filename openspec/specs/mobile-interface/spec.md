@@ -32,7 +32,7 @@ All text SHALL have a contrast ratio of at least 4.5:1 against its background, i
 - **THEN** its text can be dimmed below 4.5:1
 
 ### Requirement: Support dark mode
-The system SHALL follow the device's colour scheme preference on the setup and summary screens. The game screen background SHALL always be dark.
+The system SHALL follow the device's colour scheme preference on the setup and summary screens. The game screen background SHALL always be dark. The page background behind each screen SHALL match that screen's background, so that areas coloured by the device, such as the iPhone status bar, do not stand out.
 
 #### Scenario: Device in dark mode
 - **WHEN** the device prefers a dark colour scheme
@@ -41,6 +41,10 @@ The system SHALL follow the device's colour scheme preference on the setup and s
 #### Scenario: Device in light mode during a game
 - **WHEN** the device prefers a light colour scheme and a game is in progress
 - **THEN** the game screen background is still dark
+
+#### Scenario: Page background matches the screen
+- **WHEN** any screen is shown in either colour scheme
+- **THEN** the page background is the same colour as the screen's background
 
 ### Requirement: Dismiss bottom sheets easily
 Overlays SHALL appear as bottom sheets over a dimmed backdrop. Tapping the backdrop or pressing Escape SHALL close the sheet and SHALL NOT delete data. Unless its cancel or close button deletes data, the effect SHALL be the same as that button.

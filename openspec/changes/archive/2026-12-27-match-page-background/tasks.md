@@ -7,4 +7,4 @@
 ## 2. Integration
 
 - [x] 2.1 Verify tests, lint, formatting, type check and build all pass
-- [ ] 2.2 On an iPhone in dark mode, open Pointer from the home screen and verify there is no white bar at the top
+- [x] 2.2 On an iPhone in dark mode, open Pointer from the home screen and verify there is no white bar at the top
