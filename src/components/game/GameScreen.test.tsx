@@ -67,6 +67,49 @@ describe('GameScreen', () => {
     });
   });
 
+  describe('leader', () => {
+    function setupScores(alice: number, bob: number, lowestWins: boolean) {
+      const game = twoPlayerGameState();
+      const [a, b] = game.players;
+      renderWithGame(<GameScreen />, {
+        ...game,
+        lowestWins,
+        scores: { [a.id]: alice, [b.id]: bob },
+        history: [
+          { playerId: a.id, delta: alice },
+          { playerId: b.id, delta: bob },
+        ],
+      });
+    }
+    const cardNames = () =>
+      screen.getAllByRole('button', { name: /Tap to score$/ }).map((c) => c.ariaLabel);
+
+    it.each([
+      ['the highest total', 20, 5, false, 'Alice'],
+      ['the lowest total when the lowest wins', 20, 5, true, 'Bob'],
+      ['a negative total when the lowest wins', 0, -5, true, 'Bob'],
+      ['the first listed in a tie', 7, 7, false, 'Alice'],
+      ['the first listed in a tie when the lowest wins', 7, 7, true, 'Alice'],
+    ])('is %s', (_, alice, bob, lowestWins, leader) => {
+      setupScores(alice, bob, lowestWins);
+      expect(screen.getAllByText('Leader')).toHaveLength(1);
+      expect(
+        screen.getByRole('button', { name: new RegExp(`^${leader}, .*Leader`) })
+      ).toBeInTheDocument();
+    });
+
+    it('moves when the rule is switched, leaving totals and history alone', async () => {
+      setupScores(20, 5, false);
+      await userEvent.click(screen.getByRole('button', { name: 'Highest score wins' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Switch' }));
+      expect(screen.getByRole('button', { name: 'Lowest score wins' })).toBeInTheDocument();
+      expect(cardNames()).toEqual(['Alice, 20. Tap to score', 'Bob, 5, Leader. Tap to score']);
+      await userEvent.click(screen.getByRole('button', { name: 'View score history' }));
+      expect(screen.getByText('+20')).toBeInTheDocument();
+      expect(screen.getByText('+5')).toBeInTheDocument();
+    });
+  });
+
   describe('score input flow', () => {
     it('opens the score input sheet when a player card is tapped', async () => {
       setup();

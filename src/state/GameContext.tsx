@@ -8,7 +8,8 @@ const STORAGE_KEY = 'pointer-game-state';
 function loadInitialState(): GameState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as GameState;
+    // Games saved by earlier versions lack newer fields, so fill those in with the defaults
+    if (raw) return { ...initialState, ...(JSON.parse(raw) as Partial<GameState>) };
   } catch {
     // Corrupted data — fall through to initialState
   }

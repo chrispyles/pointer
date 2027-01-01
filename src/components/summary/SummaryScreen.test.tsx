@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SummaryScreen } from './SummaryScreen';
+import App from '../../App';
 import { renderWithGame, buildState } from '../../test/renderWithGame';
 import { gameReducer } from '../../state/gameReducer';
 
@@ -79,6 +80,43 @@ describe('SummaryScreen', () => {
       setup();
       const rankThree = screen.getByText('3');
       expect(rankThree.closest('div')).toHaveTextContent('Bob');
+    });
+  });
+
+  describe('scoring rule', () => {
+    const lowestState = () => ({ ...summaryState(), lowestWins: true });
+    const row = (rank: string) => screen.getByText(rank).closest('div');
+
+    it('ranks the lowest total first when the lowest wins', () => {
+      renderWithGame(<SummaryScreen />, lowestState());
+      expect(row('1')).toHaveTextContent(/Bob.*Winner.*10/);
+      expect(row('2')).toHaveTextContent(/Carol.*20/);
+      expect(row('3')).toHaveTextContent(/Alice.*30/);
+      expect(screen.getAllByText('Winner')).toHaveLength(1);
+    });
+
+    it('changes the winner when the rule is switched, leaving totals alone', async () => {
+      setup();
+      expect(row('1')).toHaveTextContent(/Alice.*Winner.*30/);
+      await userEvent.click(screen.getByRole('button', { name: 'Highest score wins' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Switch' }));
+      expect(screen.getByRole('button', { name: 'Lowest score wins' })).toBeInTheDocument();
+      expect(row('1')).toHaveTextContent(/Bob.*Winner.*10/);
+      expect(row('3')).toHaveTextContent(/Alice.*30/);
+    });
+
+    it('is kept by Play Again and reset by New Game', async () => {
+      const { unmount } = renderWithGame(<App />, lowestState());
+      await userEvent.click(screen.getByRole('button', { name: 'Resume' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Play Again' }));
+      expect(screen.getByRole('button', { name: 'End Game' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Lowest score wins' })).toBeInTheDocument();
+      unmount();
+
+      renderWithGame(<App />, lowestState());
+      await userEvent.click(screen.getByRole('button', { name: 'Resume' }));
+      await userEvent.click(screen.getByRole('button', { name: 'New Game' }));
+      expect(screen.getByRole('switch', { name: 'Lowest score wins' })).not.toBeChecked();
     });
   });
 

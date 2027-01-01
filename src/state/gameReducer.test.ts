@@ -76,6 +76,66 @@ describe('gameReducer', () => {
     });
   });
 
+  describe('SET_LOWEST_WINS', () => {
+    const turnOn = { type: 'SET_LOWEST_WINS', payload: { lowestWins: true } } as const;
+    const turnOff = { type: 'SET_LOWEST_WINS', payload: { lowestWins: false } } as const;
+
+    it('is off in a new game', () => {
+      expect(initialState.lowestWins).toBe(false);
+    });
+
+    it.each(['setup', 'game', 'summary'] as const)(
+      'turns on and off in the %s phase without changing anything else',
+      (phase) => {
+        const s = stateWithPlayers('Alice', 'Bob');
+        const scored = gameReducer(s, {
+          type: 'UPDATE_SCORE',
+          payload: { id: s.players[0].id, delta: 13 },
+        });
+        const before = { ...scored, phase };
+        const on = gameReducer(before, turnOn);
+        expect(on).toEqual({ ...before, lowestWins: true });
+        expect(gameReducer(on, turnOff)).toEqual(before);
+      }
+    );
+
+    it('does not mutate the input state', () => {
+      gameReducer(initialState, turnOn);
+      expect(initialState.lowestWins).toBe(false);
+    });
+
+    it('is kept when players are added and removed, and when the game starts and ends', () => {
+      const added = gameReducer(gameReducer(initialState, turnOn), {
+        type: 'ADD_PLAYER',
+        payload: { name: 'Alice' },
+      });
+      expect(added.lowestWins).toBe(true);
+      const removed = gameReducer(added, {
+        type: 'REMOVE_PLAYER',
+        payload: { id: added.players[0].id },
+      });
+      expect(removed.lowestWins).toBe(true);
+      const started = gameReducer(added, { type: 'START_GAME' });
+      expect(started.lowestWins).toBe(true);
+      expect(gameReducer(started, { type: 'END_GAME' }).lowestWins).toBe(true);
+    });
+
+    it('is kept by Undo, which still reverses the latest score', () => {
+      const s = stateWithPlayers('Alice');
+      const id = s.players[0].id;
+      const scored = gameReducer(s, { type: 'UPDATE_SCORE', payload: { id, delta: 13 } });
+      const undone = gameReducer(gameReducer(scored, turnOn), { type: 'UNDO_SCORE' });
+      expect(undone.lowestWins).toBe(true);
+      expect(undone.scores[id]).toBe(0);
+    });
+
+    it('is kept by Play Again and cleared by New Game', () => {
+      const s = gameReducer(stateWithPlayers('Alice', 'Bob'), turnOn);
+      expect(gameReducer(s, { type: 'PLAY_AGAIN' }).lowestWins).toBe(true);
+      expect(gameReducer(s, { type: 'NEW_GAME' }).lowestWins).toBe(false);
+    });
+  });
+
   describe('START_GAME', () => {
     it('transitions phase from setup to game', () => {
       const next = gameReducer(initialState, { type: 'START_GAME' });
