@@ -15,5 +15,5 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Verify tests, lint, formatting, type check and build all pass
-- [ ] 3.2 Verify in a browser, in light and dark mode: a full game with the rule switched mid-game and on the summary, including a refresh and Play Again; a game saved by the live version resumes; the switch and button are at least 48px high with text contrast of at least 4.5:1; the accessibility checker finds no problems; all 10 totals still fit at 375×550; and the undo message covers no card or action bar button
+- [x] 3.1 Verify tests, lint, formatting, type check and build all pass
+- [x] 3.2 Verify in a browser, in light and dark mode: a full game with the rule switched mid-game and on the summary, including a refresh and Play Again; a game saved by the live version resumes; the switch and button are at least 48px high with text contrast of at least 4.5:1; the accessibility checker finds no problems; all 10 totals still fit at 375×550; and the undo message covers no card or action bar button
