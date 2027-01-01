@@ -201,16 +201,15 @@ export function ReorderablePlayerList({
           <li
             key={player.id}
             className={`flex items-center rounded-xl pr-4 ${
-              inSheet
-                ? 'bg-zinc-800 text-white'
-                : 'bg-zinc-100 py-3 text-zinc-900 dark:bg-zinc-800 dark:text-white'
+              inSheet ? 'text-white' : 'py-3 text-zinc-900 dark:text-white'
             } ${players.length > 1 ? 'pl-1' : 'pl-4'} ${
-              !drag
-                ? ''
-                : index === drag.from
-                  ? 'relative z-10 shadow-lg'
-                  : 'motion-safe:transition-transform'
-            }`}
+              // The dragged row is lighter in the dark, so it stands out from those it passes
+              index === drag?.from
+                ? `relative z-10 shadow-lg ${inSheet ? 'bg-zinc-700' : 'bg-zinc-100 dark:bg-zinc-700'}`
+                : inSheet
+                  ? 'bg-zinc-800'
+                  : 'bg-zinc-100 dark:bg-zinc-800'
+            } ${drag && index !== drag.from ? 'motion-safe:transition-transform' : ''}`}
             style={drag ? { transform: `translateY(${offset(index)}px)` } : undefined}
           >
             {players.length > 1 && (

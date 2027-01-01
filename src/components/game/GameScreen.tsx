@@ -98,7 +98,7 @@ export function GameScreen() {
             type="button"
             onClick={handleUndo}
             disabled={!canUndo}
-            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-2 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-1 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
             aria-label="Undo last score"
           >
             Undo ↩
@@ -106,7 +106,7 @@ export function GameScreen() {
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-2 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-1 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
             aria-label="View score history"
           >
             History ≡
@@ -114,7 +114,7 @@ export function GameScreen() {
           <button
             type="button"
             onClick={() => setReorderOpen(true)}
-            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-2 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-1 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
             aria-label="Reorder players"
           >
             Reorder
