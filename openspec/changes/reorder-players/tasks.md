@@ -25,6 +25,6 @@
 
 ## 5. Integration
 
-- [ ] 5.1 Verify tests, lint, formatting, type check and build all pass
-- [ ] 5.2 Verify in a browser with real touch input, in light and dark mode: dragging up and down in both places; dragging to both ends of a 10-player setup list; swiping to scroll without moving anyone; a refresh and Play Again keeping the order; tied leaders and winners in both card layouts; no label wrapping or cut off at 320px; all 10 totals still fitting at 375×550; controls at least 48px; and no problems from the accessibility checker
+- [x] 5.1 Verify tests, lint, formatting, type check and build all pass
+- [x] 5.2 Verify in a browser with real touch input, in light and dark mode: dragging up and down in both places; dragging to both ends of a 10-player setup list; swiping to scroll without moving anyone; a refresh and Play Again keeping the order; tied leaders and winners in both card layouts; no label wrapping or cut off at 320px; all 10 totals still fitting at 375×550; controls at least 48px; and no problems from the accessibility checker
 - [ ] 5.3 On an iPhone, verify that dragging works on the setup screen and in the sheet without the page scrolling or text being selected
