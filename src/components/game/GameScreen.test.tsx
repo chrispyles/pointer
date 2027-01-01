@@ -47,14 +47,12 @@ describe('GameScreen', () => {
 
     it('uses full cards with a hint for 4 players', () => {
       setupPlayers(['A', 'B', 'C', 'D']);
-      expect(screen.getAllByText('tap to score')).toHaveLength(3);
-      expect(screen.getByText('Leader')).toBeInTheDocument();
+      expect(screen.getAllByText('tap to score')).toHaveLength(4);
     });
 
     it('uses compact cards for 5 players', () => {
       setupPlayers(['A', 'B', 'C', 'D', 'E']);
       expect(screen.queryByText('tap to score')).not.toBeInTheDocument();
-      expect(screen.getByText('★')).toBeInTheDocument();
     });
 
     it('shows all 10 players in the order they were added', () => {
@@ -62,7 +60,7 @@ describe('GameScreen', () => {
       setupPlayers(names);
       const cards = screen.getAllByRole('button', { name: /Tap to score$/ });
       expect(cards.map((card) => card.getAttribute('aria-label'))).toEqual(
-        names.map((name, i) => `${name}, 0${i === 0 ? ', Leader' : ''}. Tap to score`)
+        names.map((name) => `${name}, 0. Tap to score`)
       );
     });
   });
@@ -88,14 +86,55 @@ describe('GameScreen', () => {
       ['the highest total', 20, 5, false, 'Alice'],
       ['the lowest total when the lowest wins', 20, 5, true, 'Bob'],
       ['a negative total when the lowest wins', 0, -5, true, 'Bob'],
-      ['the first listed in a tie', 7, 7, false, 'Alice'],
-      ['the first listed in a tie when the lowest wins', 7, 7, true, 'Alice'],
     ])('is %s', (_, alice, bob, lowestWins, leader) => {
       setupScores(alice, bob, lowestWins);
       expect(screen.getAllByText('Leader')).toHaveLength(1);
       expect(
         screen.getByRole('button', { name: new RegExp(`^${leader}, .*Leader`) })
       ).toBeInTheDocument();
+    });
+
+    it.each([true, false])('is everyone tied for the lead (lowest wins: %s)', (lowestWins) => {
+      setupScores(7, 7, lowestWins);
+      expect(cardNames()).toEqual([
+        'Alice, 7, Leader. Tap to score',
+        'Bob, 7, Leader. Tap to score',
+      ]);
+    });
+
+    it('marks each tied leader with a star on compact cards', () => {
+      const game = buildState(
+        ...['A', 'B', 'C', 'D', 'E'].map((name) => ({
+          type: 'ADD_PLAYER' as const,
+          payload: { name },
+        })),
+        { type: 'START_GAME' }
+      );
+      const totals = [9, 3, 9, 0, 0];
+      renderWithGame(<GameScreen />, {
+        ...game,
+        scores: Object.fromEntries(game.players.map((p, i) => [p.id, totals[i]])),
+        history: [{ playerId: game.players[0].id, delta: 9 }],
+      });
+      expect(screen.getAllByText('★')).toHaveLength(2);
+      expect(cardNames()).toEqual([
+        'A, 9, Leader. Tap to score',
+        'B, 3. Tap to score',
+        'C, 9, Leader. Tap to score',
+        'D, 0. Tap to score',
+        'E, 0. Tap to score',
+      ]);
+    });
+
+    it('is nobody until a score is entered, and again once it is undone', async () => {
+      setup();
+      expect(screen.queryByText('Leader')).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: /^Alice,/ }));
+      await userEvent.click(screen.getByRole('button', { name: '5' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+      expect(cardNames()).toEqual(['Alice, 5, Leader. Tap to score', 'Bob, 0. Tap to score']);
+      await userEvent.click(screen.getByRole('button', { name: 'Undo last score' }));
+      expect(screen.queryByText('Leader')).not.toBeInTheDocument();
     });
 
     it('moves when the rule is switched, leaving totals and history alone', async () => {

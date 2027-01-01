@@ -4,7 +4,7 @@
 
 - [x] 1.1 Return shared ranks from `rankPlayers`; verify its tests cover ties for first, ties lower down, everyone tied and no ties, under both rules
 - [x] 1.2 Mark every player ranked 1 as a winner on the summary and show shared ranks; verify tests cover two winners, a tie below first place, everyone tied, and switching the scoring rule into and out of a tie
-- [ ] 1.3 Highlight every tied leader during a game, and none before the first score; verify tests cover both card layouts, the start of a game, undoing back to the start, and both scoring rules, and update the tests that expect a leader at 0–0
+- [x] 1.3 Highlight every tied leader during a game, and none before the first score; verify tests cover both card layouts, the start of a game, undoing back to the start, and both scoring rules, and update the tests that expect a leader at 0–0
 
 ## 2. Order and movement
 

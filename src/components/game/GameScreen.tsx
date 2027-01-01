@@ -23,11 +23,18 @@ export function GameScreen() {
 
   const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null;
 
-  const leaderId = rankPlayers(state)[0]?.player.id;
-
   const twoColumns = state.players.length > MAX_SINGLE_COLUMN_PLAYERS;
 
   const canUndo = state.history.length > 0;
+
+  // Everyone is level before the first score, so nobody is leading yet
+  const leaderIds = new Set(
+    state.history.length > 0
+      ? rankPlayers(state)
+          .filter(({ rank }) => rank === 1)
+          .map(({ player }) => player.id)
+      : []
+  );
 
   function handleEndGame() {
     setConfirmOpen(false);
@@ -73,7 +80,7 @@ export function GameScreen() {
               key={player.id}
               player={player}
               score={state.scores[player.id]}
-              isLeader={player.id === leaderId}
+              isLeader={leaderIds.has(player.id)}
               compact={twoColumns}
               onScoreInput={() => setActivePlayerId(player.id)}
             />
