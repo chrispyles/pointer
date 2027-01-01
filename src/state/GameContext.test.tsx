@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { GameProvider, useGame } from './GameContext';
-import { initialState } from './types';
+import { initialState, type GameState } from './types';
 
 const STORAGE_KEY = 'pointer-game-state';
 
@@ -42,6 +43,47 @@ describe('GameContext', () => {
         </GameProvider>
       );
       expect(screen.getByTestId('phase')).toHaveTextContent('game');
+    });
+
+    describe('scoring rule', () => {
+      const savedGame = {
+        phase: 'game',
+        players: [
+          { id: 'a', name: 'Alice' },
+          { id: 'b', name: 'Bob' },
+        ],
+        scores: { a: 13, b: -5 },
+        history: [
+          { playerId: 'a', delta: 13 },
+          { playerId: 'b', delta: -5 },
+        ],
+      };
+
+      function load(saved: object): GameState {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        let loaded = initialState;
+        function Capture() {
+          const { state } = useGame();
+          useEffect(() => {
+            loaded = state;
+          });
+          return null;
+        }
+        render(
+          <GameProvider>
+            <Capture />
+          </GameProvider>
+        );
+        return loaded;
+      }
+
+      it('keeps a game saved by an earlier version, with the highest score winning', () => {
+        expect(load(savedGame)).toEqual({ ...savedGame, lowestWins: false });
+      });
+
+      it('restores a game in which the lowest score wins', () => {
+        expect(load({ ...savedGame, lowestWins: true }).lowestWins).toBe(true);
+      });
     });
 
     it('falls back to initialState when localStorage contains invalid JSON', () => {
