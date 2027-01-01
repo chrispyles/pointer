@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SetupScreen } from './SetupScreen';
+import App from '../../App';
 import { renderWithGame } from '../../test/renderWithGame';
 
 function setup() {
@@ -91,6 +92,27 @@ describe('SetupScreen', () => {
       await userEvent.click(screen.getByRole('button', { name: /Remove Alice/i }));
       expect(screen.queryByText('Alice')).not.toBeInTheDocument();
       expect(screen.getByText('Bob')).toBeInTheDocument();
+    });
+  });
+
+  describe('reordering players', () => {
+    it('starts the game in the changed order, with new players last', async () => {
+      renderWithGame(<App />);
+      await addPlayer('Alice');
+      expect(screen.queryByRole('button', { name: 'Move Alice' })).not.toBeInTheDocument();
+      await addPlayer('Bob');
+      await addPlayer('Carol');
+      screen.getByRole('button', { name: 'Move Carol' }).focus();
+      await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+      await addPlayer('Dave');
+      await userEvent.click(screen.getByRole('button', { name: 'Start Game' }));
+      const cards = screen.getAllByRole('button', { name: /Tap to score$/ });
+      expect(cards.map((card) => card.ariaLabel!.split(',')[0])).toEqual([
+        'Carol',
+        'Alice',
+        'Bob',
+        'Dave',
+      ]);
     });
   });
 

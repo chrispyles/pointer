@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useGame } from '../../state/GameContext';
+import { ReorderablePlayerList } from '../shared/ReorderablePlayerList';
 
 export function SetupScreen() {
   const { state, dispatch } = useGame();
@@ -71,13 +72,11 @@ export function SetupScreen() {
 
       {/* Player list */}
       {state.players.length > 0 && (
-        <ul className="mt-4 flex flex-col gap-2" aria-label="Players">
-          {state.players.map((player) => (
-            <li
-              key={player.id}
-              className="flex items-center justify-between rounded-xl bg-zinc-100 px-4 py-3 dark:bg-zinc-800"
-            >
-              <span className="text-base text-zinc-900 dark:text-white">{player.name}</span>
+        <div className="mt-4">
+          <ReorderablePlayerList
+            players={state.players}
+            onMove={(id, toIndex) => dispatch({ type: 'MOVE_PLAYER', payload: { id, toIndex } })}
+            renderActions={(player) => (
               <button
                 type="button"
                 onClick={() => dispatch({ type: 'REMOVE_PLAYER', payload: { id: player.id } })}
@@ -86,9 +85,9 @@ export function SetupScreen() {
               >
                 ×
               </button>
-            </li>
-          ))}
-        </ul>
+            )}
+          />
+        </div>
       )}
 
       {/* Scoring rule and Start Game */}

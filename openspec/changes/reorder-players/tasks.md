@@ -15,7 +15,7 @@
 
 - [x] 3.1 Add `ReorderablePlayerList` with handles, arrow keys and announcements; verify tests cover moving with the keys, both ends, focus staying on the handle, the announcement, and no handle for one player
 - [x] 3.2 Add dragging, including edge scrolling and interrupted drags; verify tests cover a completed drag sending one move and a cancelled drag sending none
-- [ ] 3.3 Use the list on the setup screen and mention reordering in `README.md`; verify the existing setup tests pass and a new one starts a game in the changed order
+- [x] 3.3 Use the list on the setup screen and mention reordering in `README.md`; verify the existing setup tests pass and a new one starts a game in the changed order
 
 ## 4. Reordering during a game
 

@@ -6,7 +6,7 @@ Pointer keeps score for card games such as Hearts, Spades and Poker. It is built
 
 ## Features
 
-- 2–10 named players
+- 2–10 named players, in any order you like, even during a game
 - Highest or lowest score wins, and you can switch during a game
 - An on-screen numpad for each round's score, positive or negative
 - Undo, plus a history of every score with running totals
