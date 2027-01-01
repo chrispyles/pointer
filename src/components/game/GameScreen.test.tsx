@@ -279,6 +279,39 @@ describe('GameScreen', () => {
     });
   });
 
+  describe('reordering players', () => {
+    it.each<[string, () => Promise<void>]>([
+      ['Done', () => userEvent.click(screen.getByRole('button', { name: 'Done' }))],
+      ['backdrop', () => userEvent.click(screen.getByRole('dialog').previousElementSibling!)],
+      ['Escape', () => userEvent.keyboard('{Escape}')],
+    ])('moves the cards, keeping totals, leader and history (%s)', async (_, close) => {
+      const game = twoPlayerGameState();
+      const [alice, bob] = game.players;
+      renderWithGame(<GameScreen />, {
+        ...game,
+        scores: { [alice.id]: 20, [bob.id]: 5 },
+        history: [
+          { playerId: alice.id, delta: 20 },
+          { playerId: bob.id, delta: 5 },
+        ],
+      });
+      const cards = () =>
+        screen.getAllByRole('button', { name: /Tap to score$/ }).map((c) => c.ariaLabel);
+
+      await userEvent.click(screen.getByRole('button', { name: 'Reorder players' }));
+      screen.getByRole('button', { name: 'Move Bob' }).focus();
+      await userEvent.keyboard('{ArrowUp}');
+      await close();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Reorder players' })).toHaveFocus();
+      expect(cards()).toEqual(['Bob, 5. Tap to score', 'Alice, 20, Leader. Tap to score']);
+
+      // Undo still reverses the latest score, which was Bob's
+      await userEvent.click(screen.getByRole('button', { name: 'Undo last score' }));
+      expect(cards()).toEqual(['Bob, 0. Tap to score', 'Alice, 20, Leader. Tap to score']);
+    });
+  });
+
   describe('history', () => {
     it('History button opens the history sheet', async () => {
       setup();
