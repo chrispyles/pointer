@@ -17,7 +17,7 @@ export function SummaryScreen() {
 
       {/* Ranked player list */}
       <div className="flex flex-col gap-3">
-        {ranked.map((player, index) => {
+        {ranked.map(({ player }, index) => {
           const isWinner = index === 0;
           return (
             <div

@@ -23,7 +23,7 @@ export function GameScreen() {
 
   const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null;
 
-  const leaderId = rankPlayers(state)[0]?.id;
+  const leaderId = rankPlayers(state)[0]?.player.id;
 
   const twoColumns = state.players.length > MAX_SINGLE_COLUMN_PLAYERS;
 
