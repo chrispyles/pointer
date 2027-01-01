@@ -15,6 +15,8 @@ export interface GameState {
   players: Player[];
   scores: Record<string, number>;
   history: ScoreEntry[];
+  /** Whether the lowest total wins, as in Hearts. Otherwise the highest does. */
+  lowestWins: boolean;
 }
 
 export const initialState: GameState = {
@@ -22,4 +24,5 @@ export const initialState: GameState = {
   players: [],
   scores: {},
   history: [],
+  lowestWins: false,
 };

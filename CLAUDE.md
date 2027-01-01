@@ -48,9 +48,9 @@ Three top-level screens managed via state (no router needed):
 
 ### State Management
 
-Game state lives in a single reducer (`src/state/gameReducer.ts`) consumed via Context. State holds the phase, players, scores and score history. `GameProvider` loads saved state from `localStorage` and saves on every change; components read it with `useGame()`. `App.tsx` shows the resume prompt on load.
+Game state lives in a single reducer (`src/state/gameReducer.ts`) consumed via Context. State holds the phase, players, scores, score history and whether the lowest score wins. `GameProvider` loads saved state from `localStorage` and saves on every change; components read it with `useGame()`. `App.tsx` shows the resume prompt on load.
 
-Key reducer actions: `ADD_PLAYER`, `REMOVE_PLAYER`, `UPDATE_SCORE`, `UNDO_SCORE`, `START_GAME`, `END_GAME`, `PLAY_AGAIN`, `NEW_GAME`.
+Key reducer actions: `ADD_PLAYER`, `REMOVE_PLAYER`, `SET_LOWEST_WINS`, `UPDATE_SCORE`, `UNDO_SCORE`, `START_GAME`, `END_GAME`, `PLAY_AGAIN`, `NEW_GAME`.
 
 ### Score Input
 
