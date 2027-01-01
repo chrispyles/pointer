@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useGame } from '../../state/GameContext';
+import { rankPlayers } from '../../state/rankPlayers';
 import { PlayerCard } from './PlayerCard';
 import { ConfirmSheet } from '../shared/ConfirmSheet';
 import { ScoreInputSheet } from '../shared/ScoreInputSheet';
+import { ScoringRuleButton } from '../shared/ScoringRuleButton';
 import { HistorySheet } from './HistorySheet';
 import { Toast } from '../shared/Toast';
 
@@ -21,11 +23,7 @@ export function GameScreen() {
 
   const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null;
 
-  // Compute leader: player with the highest score (ties go to first in list)
-  const leaderId = state.players.reduce<string | null>((best, player) => {
-    if (best === null) return player.id;
-    return state.scores[player.id] > state.scores[best] ? player.id : best;
-  }, null);
+  const leaderId = rankPlayers(state)[0]?.id;
 
   const twoColumns = state.players.length > MAX_SINGLE_COLUMN_PLAYERS;
 
@@ -59,8 +57,9 @@ export function GameScreen() {
 
   return (
     <div data-screen="game" className="flex h-dvh flex-col bg-zinc-950">
-      <header className="relative shrink-0 px-4 py-2">
+      <header className="relative flex shrink-0 items-center justify-between px-4">
         <h1 className="text-lg font-bold text-white">Pointer</h1>
+        <ScoringRuleButton alwaysDark />
         <Toast message={toast.message} visible={toast.visible} />
       </header>
 

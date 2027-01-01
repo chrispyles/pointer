@@ -10,7 +10,7 @@
 
 - [x] 2.1 Add the "Lowest score wins" switch to the setup screen and mention it in `README.md`; verify tests find it by its switch role and name, off by default, and toggle it by tap and keyboard
 - [x] 2.2 Add `src/components/shared/ScoringRuleButton.tsx`, reusing `ConfirmSheet`; verify its tests cover both rules, switching each way, and Cancel, backdrop and Escape leaving the rule unchanged
-- [ ] 2.3 Use `rankPlayers` for the leader and put the button in the game header; verify tests cover the leader under both rules, ties, the leader moving after a switch with totals unchanged, and the existing undo message test still passing
+- [x] 2.3 Use `rankPlayers` for the leader and put the button in the game header; verify tests cover the leader under both rules, ties, the leader moving after a switch with totals unchanged, and the existing undo message test still passing
 - [ ] 2.4 Use `rankPlayers` for the summary and put the button beside "Final scores"; verify tests cover the order and Winner badge under both rules, the winner changing after a switch, and Play Again keeping the rule
 
 ## 3. Integration
