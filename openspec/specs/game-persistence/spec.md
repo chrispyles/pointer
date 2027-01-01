@@ -7,11 +7,19 @@ Keeps a game safe on the device when the page is refreshed or the browser closes
 ## Requirements
 
 ### Requirement: Save the game automatically
-The system SHALL save players, scores, history and the current screen on the device after every change, without user action.
+The system SHALL save players, scores, history, the scoring rule and the current screen on the device after every change, without user action.
 
 #### Scenario: Refresh during a game
 - **WHEN** the page is refreshed during a game and the user chooses to resume
 - **THEN** the same players, scores and history are shown
+
+#### Scenario: Refresh when the lowest score wins
+- **WHEN** the page is refreshed during a game in which the lowest score wins and the user chooses to resume
+- **THEN** the lowest score still wins
+
+#### Scenario: Refresh after switching the rule
+- **WHEN** the user switches the rule during a game or on the summary screen, and the page is refreshed and resumed
+- **THEN** the switched rule still applies
 
 ### Requirement: Offer to resume a saved game
 The system SHALL ask whether to resume or start fresh when it loads with a saved game that is in progress or on the summary screen. The prompt SHALL state the number of players.
@@ -45,3 +53,10 @@ The system SHALL resume the saved game when the resume prompt is dismissed witho
 #### Scenario: Press Escape
 - **WHEN** the resume prompt is open and the user presses Escape
 - **THEN** the prompt closes and the saved game continues with its scores and history
+
+### Requirement: Load games saved by earlier versions
+The system SHALL load a saved game that has no scoring rule, with its players, scores and history intact, and treat the highest score as winning.
+
+#### Scenario: Update during a game
+- **WHEN** the app updates while a game saved by an earlier version is in progress and the user resumes it
+- **THEN** the game continues unchanged, with the highest score winning
