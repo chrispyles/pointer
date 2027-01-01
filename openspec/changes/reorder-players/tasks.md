@@ -19,7 +19,7 @@
 
 ## 4. Reordering during a game
 
-- [ ] 4.1 Extract `useSheetFocus` and use it in `HistorySheet` and `ConfirmSheet`; verify the hook has its own tests and the existing sheet tests pass unchanged
+- [x] 4.1 Extract `useSheetFocus` and use it in `HistorySheet` and `ConfirmSheet`; verify the hook has its own tests and the existing sheet tests pass unchanged
 - [ ] 4.2 Add `ReorderSheet`; verify tests cover opening, moving a player, and closing with Done, the backdrop and Escape with moves kept
 - [ ] 4.3 Add the Reorder button to the action bar; verify tests cover the cards changing order with totals, history and leaders unchanged, and focus returning to the button
 
