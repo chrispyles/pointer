@@ -4,7 +4,7 @@
 
 - [x] 1.1 Add `lowestWins` to `GameState` and a `SET_LOWEST_WINS` action, and add the action to `CLAUDE.md`; verify reducer tests cover turning it on and off in every phase with scores and history unchanged, adding and removing players, Undo and Play Again keeping it, New Game clearing it, and immutability
 - [x] 1.2 Merge saved games over `initialState` when loading; verify tests show that a save without `lowestWins` keeps its players, scores and history with the highest score winning, and that a saved `lowestWins: true` is restored
-- [ ] 1.3 Add `src/state/rankPlayers.ts`; verify `rankPlayers.test.ts` covers both rules, ties, negative totals and leaving its input unchanged
+- [x] 1.3 Add `src/state/rankPlayers.ts`; verify `rankPlayers.test.ts` covers both rules, ties, negative totals and leaving its input unchanged
 
 ## 2. Screens
 
