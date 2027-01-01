@@ -91,8 +91,20 @@ export function SetupScreen() {
         </ul>
       )}
 
-      {/* Start Game */}
+      {/* Scoring rule and Start Game */}
       <div className="mt-auto pt-8">
+        <label className="mb-4 flex min-h-12 items-center justify-between gap-4 text-base text-zinc-900 dark:text-white">
+          Lowest score wins
+          <input
+            type="checkbox"
+            role="switch"
+            checked={state.lowestWins}
+            onChange={(e) =>
+              dispatch({ type: 'SET_LOWEST_WINS', payload: { lowestWins: e.target.checked } })
+            }
+            className="relative h-8 w-14 shrink-0 appearance-none rounded-full bg-zinc-500 transition-colors before:absolute before:top-1 before:left-1 before:size-6 before:rounded-full before:bg-white before:transition-transform checked:bg-indigo-600 checked:before:translate-x-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+          />
+        </label>
         {!canStart && (
           <p className="mb-2 text-center text-sm text-zinc-600 dark:text-zinc-400">
             Add at least 2 players to start

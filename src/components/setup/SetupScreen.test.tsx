@@ -94,6 +94,38 @@ describe('SetupScreen', () => {
     });
   });
 
+  describe('scoring rule', () => {
+    const ruleSwitch = () => screen.getByRole('switch', { name: 'Lowest score wins' });
+
+    it('is off by default', () => {
+      setup();
+      expect(ruleSwitch()).not.toBeChecked();
+    });
+
+    it('turns on and off when its label is tapped', async () => {
+      setup();
+      await userEvent.click(screen.getByText('Lowest score wins'));
+      expect(ruleSwitch()).toBeChecked();
+      await userEvent.click(screen.getByText('Lowest score wins'));
+      expect(ruleSwitch()).not.toBeChecked();
+    });
+
+    it('can be turned on with the keyboard', async () => {
+      setup();
+      ruleSwitch().focus();
+      await userEvent.keyboard(' ');
+      expect(ruleSwitch()).toBeChecked();
+    });
+
+    it('stays on when players are added and removed', async () => {
+      setup();
+      await userEvent.click(ruleSwitch());
+      await addPlayer('Alice');
+      await userEvent.click(screen.getByRole('button', { name: 'Remove Alice' }));
+      expect(ruleSwitch()).toBeChecked();
+    });
+  });
+
   describe('Start Game', () => {
     it('remains disabled with only one player', async () => {
       setup();
