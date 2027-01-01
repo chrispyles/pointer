@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ReorderablePlayerList } from './ReorderablePlayerList';
 
@@ -44,6 +44,79 @@ describe('ReorderablePlayerList', () => {
     setup('Alice');
     expect(screen.getByText('Alice')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Move/ })).not.toBeInTheDocument();
+  });
+
+  describe('by dragging', () => {
+    // This jsdom has no pointer events, pointer capture or layout, so stand in for them with
+    // rows 50px tall and 10px apart
+    beforeEach(() => {
+      window.PointerEvent ??= class extends MouseEvent {
+        pointerId: number;
+        constructor(type: string, init: PointerEventInit = {}) {
+          super(type, init);
+          this.pointerId = init.pointerId ?? 0;
+        }
+      } as typeof PointerEvent;
+      HTMLElement.prototype.setPointerCapture = jest.fn();
+      jest.spyOn(HTMLLIElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: HTMLLIElement
+      ) {
+        const index = [...this.parentElement!.children].indexOf(this);
+        return { top: index * 60, height: 50 } as DOMRect;
+      });
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    const pointer = { pointerId: 1, button: 0 };
+    function drag(name: string, distance: number) {
+      fireEvent.pointerDown(handle(name), { ...pointer, clientY: 100 });
+      fireEvent.pointerMove(handle(name), { ...pointer, clientY: 100 + distance });
+    }
+    const drop = (name: string, distance: number) =>
+      fireEvent.pointerUp(handle(name), { ...pointer, clientY: 100 + distance });
+
+    it('moves a player once, when they are dropped', () => {
+      setup('Alice', 'Bob', 'Carol');
+      drag('Alice', 125);
+      expect(onMove).not.toHaveBeenCalled();
+      drop('Alice', 125);
+      expect(onMove.mock.calls).toEqual([['Alice', 2]]);
+      expect(order()).toEqual(['Bob', 'Carol', 'Alice']);
+      expect(screen.getByRole('status')).toHaveTextContent('Alice, 3 of 3');
+    });
+
+    it('moves a player up', () => {
+      setup('Alice', 'Bob', 'Carol');
+      drag('Carol', -60);
+      drop('Carol', -60);
+      expect(order()).toEqual(['Alice', 'Carol', 'Bob']);
+    });
+
+    it('does nothing when dropped in the same place', () => {
+      setup('Alice', 'Bob');
+      drag('Alice', 10);
+      drop('Alice', 10);
+      expect(onMove).not.toHaveBeenCalled();
+    });
+
+    it('keeps the order when the drag is interrupted', () => {
+      setup('Alice', 'Bob');
+      drag('Alice', 60);
+      fireEvent.pointerCancel(handle('Alice'), pointer);
+      drop('Alice', 60);
+      expect(onMove).not.toHaveBeenCalled();
+      expect(order()).toEqual(['Alice', 'Bob']);
+    });
+
+    it('ignores a second finger', () => {
+      setup('Alice', 'Bob', 'Carol');
+      drag('Alice', 60);
+      fireEvent.pointerDown(handle('Carol'), { pointerId: 2, button: 0, clientY: 200 });
+      fireEvent.pointerUp(handle('Carol'), { pointerId: 2, button: 0, clientY: 0 });
+      expect(onMove).not.toHaveBeenCalled();
+      drop('Alice', 60);
+      expect(onMove.mock.calls).toEqual([['Alice', 1]]);
+    });
   });
 
   describe('with the keyboard', () => {
