@@ -7,7 +7,7 @@ Keeps a game safe on the device when the page is refreshed or the browser closes
 ## Requirements
 
 ### Requirement: Save the game automatically
-The system SHALL save players, scores, history, the scoring rule and the current screen on the device after every change, without user action.
+The system SHALL save players and their order, scores, history, the scoring rule and the current screen on the device after every change, without user action.
 
 #### Scenario: Refresh during a game
 - **WHEN** the page is refreshed during a game and the user chooses to resume
@@ -20,6 +20,10 @@ The system SHALL save players, scores, history, the scoring rule and the current
 #### Scenario: Refresh after switching the rule
 - **WHEN** the user switches the rule during a game or on the summary screen, and the page is refreshed and resumed
 - **THEN** the switched rule still applies
+
+#### Scenario: Refresh after reordering
+- **WHEN** the user reorders players during a game, and the page is refreshed and resumed
+- **THEN** the players are in the new order
 
 ### Requirement: Offer to resume a saved game
 The system SHALL ask whether to resume or start fresh when it loads with a saved game that is in progress or on the summary screen. The prompt SHALL state the number of players.
