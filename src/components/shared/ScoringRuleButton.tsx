@@ -34,7 +34,20 @@ export function ScoringRuleButton({ alwaysDark = false }: ScoringRuleButtonProps
           }`}
         >
           {state.lowestWins ? 'Lowest score wins' : 'Highest score wins'}
-          <span aria-hidden="true"> ⇄</span>
+          {/* Drawn, because a ⇄ character sits differently in each font. The offset centres it on
+              the capitals, which are about 0.7em tall. */}
+          <svg
+            viewBox="0 0 16 16"
+            className="ml-1.5 inline size-[1em] align-[-0.15em]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 5h12M11 2l3 3-3 3M14 11H2M5 8l-3 3 3 3" />
+          </svg>
         </span>
       </button>
 
