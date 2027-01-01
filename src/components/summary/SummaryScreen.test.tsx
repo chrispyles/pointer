@@ -83,6 +83,46 @@ describe('SummaryScreen', () => {
     });
   });
 
+  describe('ties', () => {
+    function setupTotals(totals: [number, number, number], lowestWins = false) {
+      const game = summaryState();
+      const scores = Object.fromEntries(game.players.map((p, i) => [p.id, totals[i]]));
+      renderWithGame(<SummaryScreen />, { ...game, scores, lowestWins });
+    }
+    /** Each row's text in order, such as "1AliceWinner35". */
+    const rows = () =>
+      ['Alice', 'Bob', 'Carol']
+        .map((name) => screen.getByText(name).closest('div')!)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .map((row) => row.textContent);
+
+    it('marks everyone tied for first as a winner', () => {
+      setupTotals([35, 35, 20]);
+      expect(rows()).toEqual(['1AliceWinner35', '1BobWinner35', '3Carol20']);
+    });
+
+    it('shares a lower rank without adding a winner', () => {
+      setupTotals([35, 20, 20]);
+      expect(rows()).toEqual(['1AliceWinner35', '2Bob20', '2Carol20']);
+    });
+
+    it('marks everyone as a winner when all are level', () => {
+      setupTotals([7, 7, 7]);
+      expect(rows()).toEqual(['1AliceWinner7', '1BobWinner7', '1CarolWinner7']);
+    });
+
+    it('updates when the rule is switched into and out of a tie', async () => {
+      setupTotals([5, 20, 5]);
+      expect(rows()).toEqual(['1BobWinner20', '2Alice5', '2Carol5']);
+      await userEvent.click(screen.getByRole('button', { name: 'Highest score wins' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Switch' }));
+      expect(rows()).toEqual(['1AliceWinner5', '1CarolWinner5', '3Bob20']);
+      await userEvent.click(screen.getByRole('button', { name: 'Lowest score wins' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Switch' }));
+      expect(rows()).toEqual(['1BobWinner20', '2Alice5', '2Carol5']);
+    });
+  });
+
   describe('scoring rule', () => {
     const lowestState = () => ({ ...summaryState(), lowestWins: true });
     const row = (rank: string) => screen.getByText(rank).closest('div');
