@@ -7,7 +7,7 @@ Shows every player's running total during a game so the table can see the standi
 ## Requirements
 
 ### Requirement: Show every player's total
-The system SHALL show one card per player with their name and current total, in the order they were added. The list SHALL scroll when it does not fit on screen.
+The system SHALL show one card per player with their name and current total, in the current player order. Players SHALL be in the order they were added until the user reorders them. The list SHALL scroll when it does not fit on screen.
 
 #### Scenario: Game starts
 - **WHEN** a game starts with Alice and Bob
@@ -22,7 +22,7 @@ The system SHALL show one card per player with their name and current total, in 
 - **THEN** the list scrolls and every card can be reached
 
 ### Requirement: Highlight the leader
-The system SHALL highlight the card of the player with the winning total: the highest, or the lowest when the lowest score wins. When players tie for the winning total, the one listed first SHALL be highlighted.
+The system SHALL highlight the card of the player with the winning total: the highest, or the lowest when the lowest score wins. When players tie for the winning total, every one of them SHALL be highlighted. No card SHALL be highlighted while no scores have been entered.
 
 #### Scenario: Lead changes
 - **WHEN** the highest score wins and Bob's total rises above Alice's
@@ -37,8 +37,16 @@ The system SHALL highlight the card of the player with the winning total: the hi
 - **THEN** Bob's card is highlighted
 
 #### Scenario: Tied totals
-- **WHEN** Alice and Bob share the winning total and Alice is listed first
-- **THEN** only Alice's card is highlighted
+- **WHEN** Alice and Bob share the winning total and Carol does not
+- **THEN** Alice's and Bob's cards are both highlighted and marked as leading, and Carol's is not
+
+#### Scenario: Start of a game
+- **WHEN** no scores have been entered, or every score has been undone
+- **THEN** no card is highlighted
+
+#### Scenario: Reorder players
+- **WHEN** the user reorders players
+- **THEN** the same players are highlighted as before
 
 ### Requirement: Draw attention to changed totals
 The system SHALL briefly animate a player's total whenever it changes.
