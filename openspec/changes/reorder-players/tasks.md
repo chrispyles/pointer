@@ -8,7 +8,7 @@
 
 ## 2. Order and movement
 
-- [ ] 2.1 Add a `MOVE_PLAYER` action and list it in `CLAUDE.md`; verify reducer tests cover moving up, down, to each end, an unknown id, an unchanged position, scores and history staying the same, Undo and Play Again keeping the order, and immutability
+- [x] 2.1 Add a `MOVE_PLAYER` action and list it in `CLAUDE.md`; verify reducer tests cover moving up, down, to each end, an unknown id, an unchanged position, scores and history staying the same, Undo and Play Again keeping the order, and immutability
 - [ ] 2.2 Add a pure function that turns a drag distance and measured rows into a target index; verify its tests cover both directions, rows of different heights, and dragging beyond either end
 
 ## 3. Reorderable list on setup

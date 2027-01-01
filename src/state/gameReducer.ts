@@ -3,6 +3,7 @@ import { type GameState, initialState } from './types';
 export type GameAction =
   | { type: 'ADD_PLAYER'; payload: { name: string } }
   | { type: 'REMOVE_PLAYER'; payload: { id: string } }
+  | { type: 'MOVE_PLAYER'; payload: { id: string; toIndex: number } }
   | { type: 'SET_LOWEST_WINS'; payload: { lowestWins: boolean } }
   | { type: 'START_GAME' }
   | { type: 'UPDATE_SCORE'; payload: { id: string; delta: number } }
@@ -31,6 +32,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         scores: newScores,
         history: state.history.filter((e) => e.playerId !== action.payload.id),
       };
+    }
+
+    case 'MOVE_PLAYER': {
+      const from = state.players.findIndex((p) => p.id === action.payload.id);
+      const to = Math.max(0, Math.min(action.payload.toIndex, state.players.length - 1));
+      if (from === -1 || from === to) return state;
+      const players = [...state.players];
+      const [moved] = players.splice(from, 1);
+      players.splice(to, 0, moved);
+      return { ...state, players };
     }
 
     case 'SET_LOWEST_WINS':
