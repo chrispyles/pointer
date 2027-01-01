@@ -6,6 +6,7 @@ import { ConfirmSheet } from '../shared/ConfirmSheet';
 import { ScoreInputSheet } from '../shared/ScoreInputSheet';
 import { ScoringRuleButton } from '../shared/ScoringRuleButton';
 import { HistorySheet } from './HistorySheet';
+import { ReorderSheet } from './ReorderSheet';
 import { Toast } from '../shared/Toast';
 
 /** Above this many players, cards go in two columns so every score fits on screen. */
@@ -16,6 +17,7 @@ export function GameScreen() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [activePlayerId, setActivePlayerId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [reorderOpen, setReorderOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; visible: boolean }>({
     message: '',
     visible: false,
@@ -23,11 +25,18 @@ export function GameScreen() {
 
   const activePlayer = state.players.find((p) => p.id === activePlayerId) ?? null;
 
-  const leaderId = rankPlayers(state)[0]?.id;
-
   const twoColumns = state.players.length > MAX_SINGLE_COLUMN_PLAYERS;
 
   const canUndo = state.history.length > 0;
+
+  // Everyone is level before the first score, so nobody is leading yet
+  const leaderIds = new Set(
+    state.history.length > 0
+      ? rankPlayers(state)
+          .filter(({ rank }) => rank === 1)
+          .map(({ player }) => player.id)
+      : []
+  );
 
   function handleEndGame() {
     setConfirmOpen(false);
@@ -73,7 +82,7 @@ export function GameScreen() {
               key={player.id}
               player={player}
               score={state.scores[player.id]}
-              isLeader={player.id === leaderId}
+              isLeader={leaderIds.has(player.id)}
               compact={twoColumns}
               onScoreInput={() => setActivePlayerId(player.id)}
             />
@@ -83,13 +92,13 @@ export function GameScreen() {
 
       {/* Bottom action bar */}
       <div className="shrink-0 border-t border-zinc-800 bg-zinc-950 px-4 py-4">
-        {/* Secondary row: Undo + History */}
+        {/* Secondary row: Undo + History + Reorder */}
         <div className="mb-3 flex gap-2">
           <button
             type="button"
             onClick={handleUndo}
             disabled={!canUndo}
-            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-1 text-sm font-semibold text-zinc-300 disabled:opacity-40 active:bg-zinc-700"
             aria-label="Undo last score"
           >
             Undo ↩
@@ -97,10 +106,18 @@ export function GameScreen() {
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-3 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-1 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
             aria-label="View score history"
           >
             History ≡
+          </button>
+          <button
+            type="button"
+            onClick={() => setReorderOpen(true)}
+            className="min-h-12 flex-1 rounded-xl bg-zinc-800 px-1 text-sm font-semibold text-zinc-300 active:bg-zinc-700"
+            aria-label="Reorder players"
+          >
+            Reorder
           </button>
         </div>
 
@@ -136,6 +153,13 @@ export function GameScreen() {
         players={state.players}
         history={state.history}
         onClose={() => setHistoryOpen(false)}
+      />
+
+      <ReorderSheet
+        open={reorderOpen}
+        players={state.players}
+        onMove={(id, toIndex) => dispatch({ type: 'MOVE_PLAYER', payload: { id, toIndex } })}
+        onClose={() => setReorderOpen(false)}
       />
     </div>
   );

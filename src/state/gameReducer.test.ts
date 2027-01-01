@@ -76,6 +76,49 @@ describe('gameReducer', () => {
     });
   });
 
+  describe('MOVE_PLAYER', () => {
+    const start = stateWithPlayers('Alice', 'Bob', 'Carol');
+    const names = (s: GameState) => s.players.map((p) => p.name).join(' ');
+    const move = (s: GameState, name: string, toIndex: number) =>
+      gameReducer(s, {
+        type: 'MOVE_PLAYER',
+        payload: { id: s.players.find((p) => p.name === name)?.id ?? 'unknown', toIndex },
+      });
+
+    it.each([
+      ['down one', 'Alice', 1, 'Bob Alice Carol'],
+      ['up one', 'Carol', 1, 'Alice Carol Bob'],
+      ['to the end', 'Alice', 2, 'Bob Carol Alice'],
+      ['to the start', 'Carol', 0, 'Carol Alice Bob'],
+      ['past the end', 'Alice', 9, 'Bob Carol Alice'],
+      ['past the start', 'Carol', -1, 'Carol Alice Bob'],
+    ])('moves a player %s', (_, name, toIndex, expected) => {
+      expect(names(move(start, name, toIndex))).toBe(expected);
+    });
+
+    it('returns the same state for an unknown player or an unchanged position', () => {
+      expect(move(start, 'Nobody', 0)).toBe(start);
+      expect(move(start, 'Bob', 1)).toBe(start);
+      expect(move(start, 'Alice', -1)).toBe(start);
+    });
+
+    it('does not mutate the input state', () => {
+      move(start, 'Alice', 2);
+      expect(names(start)).toBe('Alice Bob Carol');
+    });
+
+    it('leaves everything else alone, and is kept by Undo and Play Again', () => {
+      const id = start.players[0].id;
+      const scored = gameReducer(start, { type: 'UPDATE_SCORE', payload: { id, delta: 13 } });
+      const moved = move(scored, 'Alice', 2);
+      expect({ ...moved, players: scored.players }).toEqual(scored);
+      const undone = gameReducer(moved, { type: 'UNDO_SCORE' });
+      expect(names(undone)).toBe('Bob Carol Alice');
+      expect(undone.scores[id]).toBe(0);
+      expect(names(gameReducer(moved, { type: 'PLAY_AGAIN' }))).toBe('Bob Carol Alice');
+    });
+  });
+
   describe('SET_LOWEST_WINS', () => {
     const turnOn = { type: 'SET_LOWEST_WINS', payload: { lowestWins: true } } as const;
     const turnOff = { type: 'SET_LOWEST_WINS', payload: { lowestWins: false } } as const;

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
 import type { Player, ScoreEntry } from '../../state/types';
+import { useSheetFocus } from '../shared/useSheetFocus';
 
 interface HistorySheetProps {
   open: boolean;
@@ -8,51 +8,8 @@ interface HistorySheetProps {
   onClose: () => void;
 }
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-
 export function HistorySheet({ open, players, history, onClose }: HistorySheetProps) {
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const previousFocusRef = useRef<Element | null>(null);
-
-  useEffect(() => {
-    if (open) {
-      previousFocusRef.current = document.activeElement;
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
-      focusable?.[0]?.focus();
-    } else {
-      if (previousFocusRef.current instanceof HTMLElement) {
-        previousFocusRef.current.focus();
-      }
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      const focusable = sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
-      if (!focusable || focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+  const sheetRef = useSheetFocus(open, onClose);
 
   if (!open) return null;
 
